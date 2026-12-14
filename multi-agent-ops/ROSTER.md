@@ -70,6 +70,19 @@ No agent may silently take over another role's deliverable without explicit dele
 | **QA** | `qa-evidence`, `blast-radius-analysis` |
 | **PM / Tracker** | `owner-voice-drafting`, `room-onboarding` |
 
+### Recommended Shared Skills
+
+Optional engineering and discovery skills from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License):
+
+| Skill | Purpose | Recommended Roles |
+|---|---|---|
+| `grilling` | Interactive requirements and design-decision interview before scoping | **Orchestrator**, **BA** |
+| `domain-modeling` | Shared terminology, glossary, and ADR domain modeling | **BA**, **TA & Security**, **Engineer** |
+| `codebase-design` | Deep-module interfaces, seams, and testable architecture | **TA & Security**, **Engineer** |
+| `tdd` | Red-green-refactor test-driven development and integration tests | **Engineer**, **QA** |
+| `diagnosing-bugs` | Structured root-cause diagnosis for hard bugs and regressions | **Engineer**, **QA** |
+| `pr` | Concise, structured pull request descriptions | **Engineer** |
+
 ---
 
 ## 5. Permissions, Security & Secret Hygiene
