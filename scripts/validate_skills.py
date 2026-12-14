@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate pm-toolkit skills manifest, SKILL.md files, and public-repo hygiene.
+"""Validate pm-toolkit skills manifest, marketplace.json, SKILL.md files, and public-repo hygiene.
 
 Uses Python 3 standard library only.
 """
@@ -16,6 +16,7 @@ from typing import Any
 VALID_PACKS = ("core", "pm", "brse", "pjm", "tpm")
 VALID_ROLES = ("pm", "brse", "pjm", "tpm")
 VALID_STATUSES = ("planned", "ready")
+MAX_SKILL_LINES = 250
 
 REQUIRED_SECTIONS = (
     "Purpose",
@@ -25,6 +26,7 @@ REQUIRED_SECTIONS = (
     "Output Template",
     "Quality Checklist",
     "Anti-Patterns",
+    "Next Skills",
 )
 
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -41,7 +43,7 @@ HYGIENE_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("private-key-header", re.compile(r"-----BEGIN [A-Z ]*PRIVATE" + r" KEY-----")),
 )
 
-HYGIENE_TARGETS = ("skills", "roles", "templates", "scripts", "README.md")
+HYGIENE_TARGETS = (".claude-plugin", "skills", "roles", "templates", "scripts", "README.md")
 TEXT_EXTENSIONS = {".md", ".json", ".py", ".yml", ".yaml", ".txt"}
 
 
@@ -198,6 +200,87 @@ def validate_manifest(repo_root: Path) -> tuple[dict[str, dict[str, Any]], list[
     return skills_by_id, errors
 
 
+def validate_marketplace(repo_root: Path, skills_by_id: dict[str, dict[str, Any]]) -> list[str]:
+    errors: list[str] = []
+    mp_path = repo_root / ".claude-plugin" / "marketplace.json"
+    if not mp_path.is_file():
+        return ["Missing Claude Code marketplace manifest: .claude-plugin/marketplace.json"]
+
+    try:
+        mp = json.loads(mp_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"Invalid JSON in .claude-plugin/marketplace.json: {exc}"]
+
+    if not isinstance(mp, dict):
+        return [".claude-plugin/marketplace.json root must be a JSON object."]
+
+    name = mp.get("name")
+    if not isinstance(name, str) or not name.strip():
+        errors.append(".claude-plugin/marketplace.json missing or empty 'name'.")
+
+    owner = mp.get("owner")
+    if not isinstance(owner, dict) or not isinstance(owner.get("name"), str) or not owner.get("name", "").strip():
+        errors.append(".claude-plugin/marketplace.json 'owner.name' must be a non-empty string.")
+
+    metadata = mp.get("metadata")
+    if not isinstance(metadata, dict):
+        errors.append(".claude-plugin/marketplace.json missing 'metadata' object.")
+    else:
+        if not isinstance(metadata.get("description"), str) or not metadata.get("description", "").strip():
+            errors.append(".claude-plugin/marketplace.json 'metadata.description' must be a non-empty string.")
+        if not isinstance(metadata.get("version"), str) or not metadata.get("version", "").strip():
+            errors.append(".claude-plugin/marketplace.json 'metadata.version' must be a non-empty string.")
+        if metadata.get("license") != "MIT":
+            errors.append(".claude-plugin/marketplace.json 'metadata.license' must be 'MIT'.")
+
+    plugins = mp.get("plugins")
+    if not isinstance(plugins, list) or not plugins:
+        errors.append(".claude-plugin/marketplace.json 'plugins' must be a non-empty list.")
+        return errors
+
+    expected_pack_skills: dict[str, set[str]] = {pack: set() for pack in VALID_PACKS}
+    for skill_id, entry in skills_by_id.items():
+        pack = entry.get("pack")
+        if pack in expected_pack_skills:
+            expected_pack_skills[pack].add(skill_id)
+
+    seen_plugins: set[str] = set()
+    for idx, plugin in enumerate(plugins):
+        prefix = f".claude-plugin/marketplace.json plugins[{idx}]"
+        if not isinstance(plugin, dict):
+            errors.append(f"{prefix}: must be an object.")
+            continue
+
+        p_name = plugin.get("name")
+        if p_name not in VALID_PACKS:
+            errors.append(f"{prefix}: plugin 'name' must be one of {VALID_PACKS}, got '{p_name}'.")
+            continue
+        if p_name in seen_plugins:
+            errors.append(f"{prefix} ({p_name}): duplicate plugin entry.")
+        seen_plugins.add(p_name)
+
+        if not isinstance(plugin.get("description"), str) or not plugin.get("description", "").strip():
+            errors.append(f"{prefix} ({p_name}): missing or empty 'description'.")
+        if not isinstance(plugin.get("source"), str) or not plugin.get("source", "").strip():
+            errors.append(f"{prefix} ({p_name}): missing or empty 'source'.")
+        if plugin.get("license") != "MIT":
+            errors.append(f"{prefix} ({p_name}): 'license' must be 'MIT'.")
+
+        p_skills = plugin.get("skills")
+        if not isinstance(p_skills, list) or any(not isinstance(s, str) or not s.strip() for s in p_skills):
+            errors.append(f"{prefix} ({p_name}): 'skills' must be a list of non-empty skill IDs.")
+        elif skills_by_id and set(p_skills) != expected_pack_skills[p_name]:
+            errors.append(
+                f"{prefix} ({p_name}): 'skills' does not match roles/manifest.json pack '{p_name}'."
+            )
+
+    for pack_id in VALID_PACKS:
+        if pack_id not in seen_plugins:
+            errors.append(f".claude-plugin/marketplace.json missing plugin entry for pack '{pack_id}'.")
+
+    return errors
+
+
 def validate_skill_file(skill_file: Path) -> list[str]:
     errors: list[str] = []
     folder_name = skill_file.parent.name
@@ -208,9 +291,13 @@ def validate_skill_file(skill_file: Path) -> list[str]:
     except OSError as exc:
         return [f"{rel}: unable to read file: {exc}"]
 
+    line_count = len(content.splitlines())
+    if line_count > MAX_SKILL_LINES:
+        errors.append(f"{rel}: exceeds {MAX_SKILL_LINES}-line progressive disclosure budget ({line_count} lines).")
+
     fm, body, fm_errors = parse_frontmatter(content)
     if fm_errors or fm is None:
-        return [f"{rel}: {err}" for err in fm_errors]
+        return errors + [f"{rel}: {err}" for err in fm_errors]
 
     name = fm.get("name")
     if not isinstance(name, str) or not name:
@@ -229,6 +316,10 @@ def validate_skill_file(skill_file: Path) -> list[str]:
             errors.append(f"{rel}: 'description' exceeds 1024 characters.")
         if XML_TAG_RE.search(description):
             errors.append(f"{rel}: 'description' must not contain XML/HTML tags.")
+        if "Use when" not in description:
+            errors.append(f"{rel}: 'description' must include a 'Use when' trigger clause.")
+        if "Do not use when" not in description:
+            errors.append(f"{rel}: 'description' must include a 'Do not use when' negative trigger clause.")
 
     if fm.get("license") != "MIT":
         errors.append(f"{rel}: frontmatter 'license' must be 'MIT'.")
@@ -313,6 +404,7 @@ def validate_repo(repo_root: Path) -> list[str]:
     errors: list[str] = []
     skills_by_id, manifest_errors = validate_manifest(repo_root)
     errors.extend(manifest_errors)
+    errors.extend(validate_marketplace(repo_root, skills_by_id))
     if skills_by_id:
         errors.extend(validate_disk_sync(repo_root, skills_by_id))
     errors.extend(validate_hygiene(repo_root))
@@ -320,7 +412,7 @@ def validate_repo(repo_root: Path) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate pm-toolkit skills, manifest, and hygiene.")
+    parser = argparse.ArgumentParser(description="Validate pm-toolkit skills, manifest, marketplace, and hygiene.")
     parser.add_argument(
         "--root",
         type=Path,
@@ -334,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("VALIDATION PASSED: manifest, skills, disk sync, and hygiene checks OK.")
+    print("VALIDATION PASSED: manifest, marketplace, skills, disk sync, and hygiene checks OK.")
     return 0
 
 

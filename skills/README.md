@@ -10,8 +10,8 @@ Every skill lives in its own flat folder directly under `skills/`:
 skills/
 ├── README.md
 └── <skill-name>/
-    ├── SKILL.md          # Required: frontmatter + core workflow
-    ├── references/       # Optional: deep-dive checklists or domain guides
+    ├── SKILL.md          # Required: frontmatter + core workflow (<= 250 lines)
+    ├── references/       # Optional: heavy templates, scoring matrices, worked examples
     └── scripts/          # Optional: deterministic helper scripts
 ```
 
@@ -26,7 +26,7 @@ Each `SKILL.md` must start with YAML frontmatter containing:
 ```yaml
 ---
 name: example-skill-name
-description: Concise, single-purpose summary of what the skill does and when to trigger it (<= 1024 chars, no XML tags).
+description: Produces a concrete artifact for a specific workflow. Use when drafting X, reviewing Y, or preparing Z. Do not use when sibling-skill-a or sibling-skill-b is a better fit.
 license: MIT
 metadata:
   pack: core # core | pm | brse | pjm | tpm
@@ -40,7 +40,7 @@ metadata:
 | Field | Rule |
 |---|---|
 | `name` | Matches `^[a-z0-9]+(?:-[a-z0-9]+)*$`, `<= 64` chars, identical to parent directory name |
-| `description` | Non-empty, `<= 1024` chars, plain text only (no XML/HTML tags like `<tag>`) |
+| `description` | Third-person trigger-first format: `"[What it does]. Use when [3-5 user triggers]. Do not use when [conflicting sibling skills]."` Non-empty, `<= 1024` chars, plain text only (no XML/HTML tags like `<tag>`) |
 | `license` | Must be `MIT` |
 | `metadata.pack` | One of `core`, `pm`, `brse`, `pjm`, `tpm` |
 | `metadata.roles` | Non-empty list from `pm`, `brse`, `pjm`, `tpm` |
@@ -48,7 +48,7 @@ metadata:
 
 ## Required Sections
 
-Every `SKILL.md` body must include these seven H2 headings (see [templates/SKILL.template.md](../templates/SKILL.template.md)):
+Every `SKILL.md` body must include these eight H2 headings (see [templates/SKILL.template.md](../templates/SKILL.template.md)):
 
 1. `## Purpose`
 2. `## When to Use`
@@ -57,14 +57,28 @@ Every `SKILL.md` body must include these seven H2 headings (see [templates/SKILL
 5. `## Output Template`
 6. `## Quality Checklist`
 7. `## Anti-Patterns`
+8. `## Next Skills`
 
-## Progressive Disclosure
+## Progressive Disclosure (`<= 250` Lines)
 
 Keep `SKILL.md` focused and scannable so agents load only what they need:
 
 1. **Frontmatter (`name` + `description`)**: Always loaded by the host runtime for skill discovery and routing.
-2. **Core `SKILL.md` body**: Loaded when the skill is triggered; contains the workflow, output template, checklist, and anti-patterns.
-3. **Optional `references/` and `scripts/`**: Loaded on demand for complex templates, rubrics, or deterministic checks.
+2. **Core `SKILL.md` body (`<= 250` lines total)**: Loaded when the skill is triggered; contains the workflow, concise output template, checklist, anti-patterns, and `## Next Skills` handoffs.
+3. **Optional `references/` and `scripts/`**: Store heavy templates, scoring matrices, and worked examples in `skills/<name>/references/` and deterministic helpers in `skills/<name>/scripts/` so they load on demand.
+
+## Installing Skills
+
+Once skills are marked `"status": "ready"` in `roles/manifest.json`, install them via either cross-platform path:
+
+- **Skills CLI (`agentskills.io`)**:
+  ```bash
+  npx skills add dungnv05/pm-toolkit
+  ```
+- **Claude Code Plugin Marketplace** (backed by [.claude-plugin/marketplace.json](../.claude-plugin/marketplace.json)):
+  ```text
+  /plugin marketplace add dungnv05/pm-toolkit
+  ```
 
 ## Guardrails
 

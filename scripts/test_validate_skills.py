@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_skills import validate_repo
+from validate_skills import VALID_PACKS, validate_repo
 
 
 def _make_valid_manifest(skills: list[dict] | None = None) -> dict:
@@ -24,7 +24,7 @@ def _make_valid_manifest(skills: list[dict] | None = None) -> dict:
             }
         ]
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "standard": "agentskills.io",
         "license": "MIT",
         "packs": {
@@ -38,12 +38,47 @@ def _make_valid_manifest(skills: list[dict] | None = None) -> dict:
     }
 
 
+def _make_valid_marketplace(manifest: dict) -> dict:
+    pack_skills: dict[str, list[str]] = {pack: [] for pack in VALID_PACKS}
+    for entry in manifest.get("skills", []):
+        pack = entry.get("pack")
+        if pack in pack_skills:
+            pack_skills[pack].append(entry["id"])
+
+    return {
+        "name": "pm-toolkit",
+        "owner": {"name": "dungnv05", "url": "https://github.com/dungnv05"},
+        "metadata": {
+            "description": "Unified 4-role AI skill kit.",
+            "version": "1.1.0",
+            "license": "MIT",
+        },
+        "plugins": [
+            {
+                "name": pack,
+                "description": f"{pack} pack description.",
+                "source": "./skills",
+                "license": "MIT",
+                "skills": pack_skills[pack],
+            }
+            for pack in VALID_PACKS
+        ],
+    }
+
+
 def _make_valid_skill_md(
     name: str = "sample-skill",
-    description: str = "Concise plain-text summary of the skill.",
+    description: str = (
+        "Produces a structured deliverable. Use when planning scope or aligning teams. "
+        "Do not use when sibling-skill is a better fit."
+    ),
     license_name: str = "MIT",
     pack: str = "core",
+    include_next_skills: bool = True,
+    extra_lines: int = 0,
 ) -> str:
+    next_skills_block = "\n## Next Skills\n- `acceptance-criteria`: Hand off to verify outputs.\n" if include_next_skills else ""
+    padding = ("\n" + "\n".join(f"- Detail line {i}" for i in range(extra_lines))) if extra_lines > 0 else ""
     return f"""---
 name: {name}
 description: {description}
@@ -78,16 +113,27 @@ Structured markdown.
 
 ## Anti-Patterns
 - Skipping verification.
-"""
+{next_skills_block}{padding}"""
 
 
-def _write_repo(root: Path, manifest: dict, skill_files: dict[str, str] | None = None, readme: str = "# Toolkit\n") -> None:
+def _write_repo(
+    root: Path,
+    manifest: dict,
+    skill_files: dict[str, str] | None = None,
+    readme: str = "# Toolkit\n",
+    marketplace: dict | None = None,
+    include_marketplace: bool = True,
+) -> None:
     (root / "roles").mkdir(parents=True, exist_ok=True)
     (root / "skills").mkdir(parents=True, exist_ok=True)
     (root / "templates").mkdir(parents=True, exist_ok=True)
     (root / "scripts").mkdir(parents=True, exist_ok=True)
     (root / "README.md").write_text(readme, encoding="utf-8")
     (root / "roles" / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    if include_marketplace:
+        mp_data = marketplace if marketplace is not None else _make_valid_marketplace(manifest)
+        (root / ".claude-plugin").mkdir(parents=True, exist_ok=True)
+        (root / ".claude-plugin" / "marketplace.json").write_text(json.dumps(mp_data, indent=2), encoding="utf-8")
     for folder, content in (skill_files or {}).items():
         skill_dir = root / "skills" / folder
         skill_dir.mkdir(parents=True, exist_ok=True)
@@ -178,10 +224,95 @@ class TestValidateSkills(unittest.TestCase):
                     }
                 ]
             )
-            bad_desc = "Contains <script>alert(1)</script> tag."
+            bad_desc = "Contains <script>alert(1)</script> tag. Use when testing. Do not use when prod."
             _write_repo(root, manifest, {"sample-skill": _make_valid_skill_md("sample-skill", description=bad_desc)})
             errors = validate_repo(root)
             self.assertTrue(any("XML/HTML tags" in e for e in errors), errors)
+
+    def test_fail_missing_trigger_clauses_in_description(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest(
+                [
+                    {
+                        "id": "sample-skill",
+                        "pack": "core",
+                        "roles": ["pm"],
+                        "status": "ready",
+                        "summary": "Ready skill.",
+                        "path": "skills/sample-skill/SKILL.md",
+                    }
+                ]
+            )
+            bad_desc = "Produces a generic deliverable without trigger clauses."
+            _write_repo(root, manifest, {"sample-skill": _make_valid_skill_md("sample-skill", description=bad_desc)})
+            errors = validate_repo(root)
+            self.assertTrue(any("Use when" in e for e in errors), errors)
+            self.assertTrue(any("Do not use when" in e for e in errors), errors)
+
+    def test_fail_missing_next_skills_section(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest(
+                [
+                    {
+                        "id": "sample-skill",
+                        "pack": "core",
+                        "roles": ["pm"],
+                        "status": "ready",
+                        "summary": "Ready skill.",
+                        "path": "skills/sample-skill/SKILL.md",
+                    }
+                ]
+            )
+            _write_repo(
+                root,
+                manifest,
+                {"sample-skill": _make_valid_skill_md("sample-skill", include_next_skills=False)},
+            )
+            errors = validate_repo(root)
+            self.assertTrue(any("## Next Skills" in e for e in errors), errors)
+
+    def test_fail_skill_exceeds_250_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest(
+                [
+                    {
+                        "id": "sample-skill",
+                        "pack": "core",
+                        "roles": ["pm"],
+                        "status": "ready",
+                        "summary": "Ready skill.",
+                        "path": "skills/sample-skill/SKILL.md",
+                    }
+                ]
+            )
+            _write_repo(
+                root,
+                manifest,
+                {"sample-skill": _make_valid_skill_md("sample-skill", extra_lines=230)},
+            )
+            errors = validate_repo(root)
+            self.assertTrue(any("250-line" in e for e in errors), errors)
+
+    def test_fail_missing_marketplace_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest()
+            _write_repo(root, manifest, include_marketplace=False)
+            errors = validate_repo(root)
+            self.assertTrue(any("marketplace.json" in e for e in errors), errors)
+
+    def test_fail_marketplace_pack_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest()
+            mp = _make_valid_marketplace(manifest)
+            mp["plugins"][0]["skills"] = ["wrong-skill-id"]
+            _write_repo(root, manifest, marketplace=mp)
+            errors = validate_repo(root)
+            self.assertTrue(any("does not match roles/manifest.json" in e for e in errors), errors)
 
     def test_fail_unregistered_skill_on_disk(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

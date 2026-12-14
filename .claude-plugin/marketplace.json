@@ -1,0 +1,95 @@
+{
+  "name": "pm-toolkit",
+  "owner": {
+    "name": "dungnv05",
+    "url": "https://github.com/dungnv05"
+  },
+  "metadata": {
+    "description": "Unified 4-role AI skill kit (PM, BrSE, PjM, TPM + Core) following the agentskills.io standard.",
+    "version": "1.1.0",
+    "license": "MIT",
+    "repository": "https://github.com/dungnv05/pm-toolkit",
+    "standard": "agentskills.io"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "description": "Foundational stakeholder discovery, alignment communication, DACI/RAPID & ADR decision logging, and acceptance criteria skills shared across all roles.",
+      "source": "./skills",
+      "category": "productivity",
+      "license": "MIT",
+      "status": "planned",
+      "skills": [
+        "stakeholder-discovery",
+        "stakeholder-alignment-comms",
+        "decision-log-adr",
+        "acceptance-criteria"
+      ]
+    },
+    {
+      "name": "pm",
+      "description": "Product strategy, opportunity discovery, competitive battlecards, PRDs, vertical story slicing, roadmap prioritization, pricing & monetization, experimentation, and GTM readiness.",
+      "source": "./skills",
+      "category": "product-management",
+      "license": "MIT",
+      "status": "planned",
+      "skills": [
+        "product-strategy-okr",
+        "opportunity-discovery",
+        "competitive-battlecard",
+        "prd-authoring",
+        "user-story-slicing",
+        "prioritization-roadmap",
+        "pricing-packaging-monetization",
+        "metrics-experimentation",
+        "gtm-release-readiness"
+      ]
+    },
+    {
+      "name": "brse",
+      "description": "Cross-border spec gap bridging, Hou-Ren-So reporting with async handoffs and bilingual minutes, Q&A clarification sheets, and offshore QA/UAT alignment.",
+      "source": "./skills",
+      "category": "engineering-delivery",
+      "license": "MIT",
+      "status": "planned",
+      "skills": [
+        "spec-gap-bridge",
+        "hou-ren-so-reporting",
+        "qna-clarification-sheet",
+        "offshore-qa-uat-bridge"
+      ]
+    },
+    {
+      "name": "pjm",
+      "description": "Project charters and WBS, sprint capacity forecasting, RAID risk management, change request control, RAG/burnup steering health reporting, and delivery governance.",
+      "source": "./skills",
+      "category": "project-management",
+      "license": "MIT",
+      "status": "planned",
+      "skills": [
+        "project-charter-wbs",
+        "sprint-capacity-forecasting",
+        "raid-risk-management",
+        "change-request-control",
+        "status-health-reporting",
+        "delivery-governance-retro"
+      ]
+    },
+    {
+      "name": "tpm",
+      "description": "Technical RFC scoping, cross-team dependency mapping, execution drift audits, migration cutovers, incident postmortems, and engineering program metrics.",
+      "source": "./skills",
+      "category": "technical-program-management",
+      "license": "MIT",
+      "status": "planned",
+      "skills": [
+        "rfc-technical-scoping",
+        "cross-team-dependency-map",
+        "execution-drift-audit",
+        "migration-cutover-runbook",
+        "incident-postmortem-coe",
+        "eng-program-metrics"
+      ]
+    }
+  ]
+}

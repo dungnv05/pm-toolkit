@@ -17,7 +17,7 @@ All-in-one starter kit for **product managers who also run QA**: a sellable Noti
 | `robot-playwright/` | Hybrid automation starter using Robot Framework + Playwright |
 | `acceptance-prompts/` | Copy-paste prompts for Notion AI / ChatGPT to generate acceptance criteria |
 | `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, templates, and 8 role prompts |
-| `skills/` & `roles/` | Role-based AI skill architecture (`agentskills.io` standard): 4 role guides, 26-skill manifest, template, and stdlib validator |
+| `skills/` & `roles/` | Role-based AI skill architecture (`agentskills.io` + `.claude-plugin/marketplace.json`): 4 role guides, 29-skill manifest, template, and stdlib validator |
 
 ---
 
@@ -124,30 +124,42 @@ See [multi-agent-ops/README.md](./multi-agent-ops/README.md) for the full v2 Mul
 
 ## Role-Based AI Skills (`agentskills.io` Standard)
 
-This repository includes a flat, portable skill architecture under `skills/<name>/SKILL.md` backed by [roles/manifest.json](./roles/manifest.json), [skills/README.md](./skills/README.md), and [templates/SKILL.template.md](./templates/SKILL.template.md).
+This repository includes a flat, portable skill architecture under `skills/<name>/SKILL.md` backed by [roles/manifest.json](./roles/manifest.json), [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json), [skills/README.md](./skills/README.md), and [templates/SKILL.template.md](./templates/SKILL.template.md).
 
-### 4 Role Packs + Core Shared Pack (26 Skills)
+### 4 Role Packs + Core Shared Pack (29 Skills)
 
 | Pack | Guide | Skills |
 |---|---|---|
-| **Core (4)** | Shared across all roles | `stakeholder-discovery`, `stakeholder-comms`, `decision-log-adr`, `acceptance-criteria` |
-| **PM (6)** | [roles/pm.md](./roles/pm.md) | `product-strategy-okr`, `opportunity-discovery`, `prd-authoring`, `prioritization-roadmap`, `metrics-experimentation`, `gtm-release-readiness` |
-| **BrSE (5)** | [roles/brse.md](./roles/brse.md) | `spec-gap-bridge`, `hou-ren-so-reporting`, `qna-clarification-sheet`, `offshore-qa-uat-bridge`, `distributed-team-sync` |
-| **PjM (5)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
+| **Core (4)** | Shared across all roles | `stakeholder-discovery`, `stakeholder-alignment-comms`, `decision-log-adr`, `acceptance-criteria` |
+| **PM (9)** | [roles/pm.md](./roles/pm.md) | `product-strategy-okr`, `opportunity-discovery`, `competitive-battlecard`, `prd-authoring`, `user-story-slicing`, `prioritization-roadmap`, `pricing-packaging-monetization`, `metrics-experimentation`, `gtm-release-readiness` |
+| **BrSE (4)** | [roles/brse.md](./roles/brse.md) | `spec-gap-bridge`, `hou-ren-so-reporting`, `qna-clarification-sheet`, `offshore-qa-uat-bridge` |
+| **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
 | **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
 
-> All 26 skills are currently registered as `"status": "planned"` in `roles/manifest.json` (Phase 1 foundation) and will be authored incrementally in upcoming phases.
+> All 29 skills are currently registered as `"status": "planned"` in `roles/manifest.json` (Phase 1b foundation) and will be authored incrementally in upcoming phases.
 
 ### Example Workflow Chains
 
-- **PM (Discovery to PRD):** `stakeholder-discovery` -> `opportunity-discovery` -> `prd-authoring` -> `acceptance-criteria`
+- **PM (Discovery to Delivery):** `stakeholder-discovery` -> `opportunity-discovery` -> `prd-authoring` -> `user-story-slicing` -> `acceptance-criteria`
 - **BrSE (Spec Intake to UAT):** `spec-gap-bridge` -> `qna-clarification-sheet` -> `offshore-qa-uat-bridge` -> `hou-ren-so-reporting`
-- **PjM (Kickoff to Governance):** `project-charter-wbs` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
+- **PjM (Kickoff to Governance):** `project-charter-wbs` -> `sprint-capacity-forecasting` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
 - **TPM (RFC to Cutover):** `rfc-technical-scoping` -> `cross-team-dependency-map` -> `migration-cutover-runbook` -> `incident-postmortem-coe`
 
 ### Installing Skills
 
-Once a skill is marked `"status": "ready"` in `roles/manifest.json`, copy its folder `skills/<skill-name>/` into your runtime's skills directory:
+Once a skill is marked `"status": "ready"` in `roles/manifest.json`, install it using either cross-platform CLI or manual copy:
+
+```bash
+# Skills CLI (agentskills.io)
+npx skills add dungnv05/pm-toolkit
+```
+
+```text
+# Claude Code Plugin Marketplace
+/plugin marketplace add dungnv05/pm-toolkit
+```
+
+Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 
 | Runtime | Target Skills Directory |
 |---|---|

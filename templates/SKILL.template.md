@@ -1,6 +1,6 @@
 ---
 name: skill-name-here
-description: Concise summary of what this skill produces and when an agent should invoke it (<= 1024 characters, no XML tags).
+description: Produces a concrete deliverable for a specific workflow. Use when [trigger 1], [trigger 2], or [trigger 3]. Do not use when [conflicting sibling skill] is a better fit.
 license: MIT
 metadata:
   pack: core
@@ -14,6 +14,8 @@ metadata:
 
 # Skill Title
 
+<!-- Progressive disclosure rule: keep SKILL.md <= 250 lines. Move heavy templates, scoring matrices, and worked examples into skills/<name>/references/. -->
+
 ## Purpose
 
 State the concrete outcome this skill delivers and the problem it solves in 2-3 sentences.
@@ -22,7 +24,7 @@ State the concrete outcome this skill delivers and the problem it solves in 2-3 
 
 - Trigger condition 1 (e.g., starting a new initiative or discovery cycle).
 - Trigger condition 2 (e.g., aligning stakeholders on scope, risks, or trade-offs).
-- Do **not** use when another specialized skill is a better fit.
+- Do **not** use when a conflicting sibling skill is a better fit (name the sibling skill explicitly).
 
 ## Inputs
 
@@ -69,3 +71,8 @@ State the concrete outcome this skill delivers and the problem it solves in 2-3 
 - **Vague goals without measurable criteria**: Replace subjective adjectives with testable outcomes.
 - **Skipping open questions**: Surface unknowns explicitly instead of guessing silently.
 - **Wall-of-text formatting**: Prefer structured tables, bullet lists, and clear headings.
+
+## Next Skills
+
+- `<downstream-skill-1>`: When to hand off this deliverable to the next step in the workflow.
+- `<downstream-skill-2>`: Optional follow-up skill for alignment, governance, or verification.
