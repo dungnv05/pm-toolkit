@@ -1,153 +1,18 @@
-# PM + QA Automation Toolkit
+# PM Toolkit — AI Agent Skills Kit for PM, BrSE, PjM & TPM
 
-![GitHub release](https://img.shields.io/github/v/release/dungnv05/pm-toolkit)  
-![License](https://img.shields.io/badge/license-MIT-blue)  
-![Notion](https://img.shields.io/badge/Notion-Template-black)  
-![Robot Framework](https://img.shields.io/badge/Robot%20Framework-6%2B-green)  
+![Release](https://img.shields.io/badge/release-v2.0.0-blue)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Standard](https://img.shields.io/badge/standard-agentskills.io-purple)
+![Skills](https://img.shields.io/badge/skills-29%20ready-brightgreen)
+![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-black)
 
-All-in-one starter kit for **product managers who also run QA**: a sellable Notion workspace scaffold, ready-to-run Robot Framework + Playwright test examples, and LLM prompt templates for acceptance criteria.
-
----
-
-## What You Get
-
-| Path | Purpose |
-|---|---|
-| `notion-template/` | Docs + schema to build the PM + QA Notion workspace |
-| `robot-playwright/` | Hybrid automation starter using Robot Framework + Playwright |
-| `acceptance-prompts/` | Copy-paste prompts for Notion AI / ChatGPT to generate acceptance criteria |
-| `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, templates, and 8 role prompts |
-| `skills/` & `roles/` | Role-based AI skill architecture (`agentskills.io` + `.claude-plugin/marketplace.json`): 4 role guides, 29-skill manifest, template, and stdlib validator |
-
----
-
-## Who This Is For
-
-- **PMs wearing a QA hat** who want one place for stories, tests, and bugs
-- **QA leads** tracking manual + automation coverage in one workspace
-- **Indie hackers / micro-sellers** building and selling Notion templates
+An open, MIT-licensed **AI Agent Skills Kit** containing **29 production-ready English skills** for **Product Managers (PM)**, **Bridge SEs (BrSE)**, **Project Managers (PjM)**, and **Technical Program Managers (TPM)**. Built on the flat [agentskills.io](https://agentskills.io) standard and packaged for **OpenBot**, **Claude Code**, **Cursor**, **Codex**, and **Antigravity**.
 
 ---
 
 ## Quick Start
 
-### 1) Notion Template Setup
-1. Open `notion-template/SETUP.md`.
-2. Create the databases: **Sprint Stories**, **Test Cases**, and **Bugs**.
-3. Follow `notion-template/schema.md` to add properties and relations.
-4. Use the sample data in this README to validate your setup.
-
-### 2) Run Automation Starter
-```bash
-git clone https://github.com/dungnv05/pm-toolkit.git
-cd pm-toolkit/robot-playwright
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-playwright install chromium
-robot src/
-```
-
-### 3) Use Acceptance Criteria Prompts
-1. Open `acceptance-prompts/acceptance-criteria-prompts.md`.
-2. Copy a prompt into Notion AI or any LLM.
-3. Replace bracketed placeholders with your story details.
-
-### 4) Multi-Agent Operating System Starter Kit
-1. Open [multi-agent-ops/README.md](./multi-agent-ops/README.md) and replace the 10 configuration placeholders.
-2. Copy [multi-agent-ops/model-tiers.example.md](./multi-agent-ops/model-tiers.example.md) to `model-tiers.md` with your runtime model IDs.
-3. Load [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) and the 8 starter prompts in `multi-agent-ops/prompts/` into your agent platform.
-
----
-
-## Notion Workspace at a Glance
-
-### Databases
-
-#### 1) Sprint Stories
-User stories with acceptance criteria, sprint, module, status, and priority.
-
-Suggested views:
-- **Board** grouped by Status
-- **Table** sorted by Priority + Sprint
-- **Gallery** grouped by Module
-
-#### 2) Test Cases
-Test repository linked to stories. Tracks type, automation status, priority, severity, steps, and owner.
-
-Suggested views:
-- **Board** grouped by Status
-- **Table** filtered by Automation = true for coverage view
-- **Gallery** grouped by Module + Type
-
-#### 3) Bugs
-Bug tracker linked to test cases and stories with severity, priority, status, environment, due date, and reporter.
-
-Suggested views:
-- **Board** grouped by Status
-- **Table** filtered by Severity = Blocker / Critical
-- **Calendar** by Due Date
-
-### Relations
-- `Sprint Stories` `Linked TC` → `Test Cases`
-- `Test Cases` `Linked Story` → `Sprint Stories`
-- `Bugs` `Linked Story` → `Sprint Stories`
-- `Bugs` `Linked TC` → `Test Cases`
-
-### Sample Notion Template
-https://nickel-cloak-317.notion.site/PM-QA-Workspace-39a57f7f53fe8106af32f98aa3bafb37?source=copy_link
----
-
-## Robot Framework + Playwright Starter
-
-See `robot-playwright/README.md` for install, setup, and how to add tests.
-
-Example test: `robot-playwright/src/login.robot`
-
----
-
-## Acceptance Criteria Prompt Pack
-
-See `acceptance-prompts/README.md` for prompt templates and how to use them with an LLM.
-
----
-
-## Multi-Agent Ops Starter Kit
-
-See [multi-agent-ops/README.md](./multi-agent-ops/README.md) for the full v2 Multi-Agent Operating System Starter Setup Kit:
-
-- **Playbook & Guardrails:** [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) (10 Core Rules, 8 roles, strict ownership, security/secret hygiene) and [multi-agent-ops/WORKFLOW.md](./multi-agent-ops/WORKFLOW.md) (Mermaid workflow, 5 modifiers, retry & 90% Safe-Stop).
-- **Templates (4):** `task-brief.md`, `report.md`, `compact-verdict.md`, and `decision-packet.md` under `multi-agent-ops/templates/`.
-- **Starter Role Prompts (8):** Ready-to-use prompts for Orchestrator, Engineer, Technical Architect, Security, QA, BA, Product Designer, and PM / Tracker under `multi-agent-ops/prompts/`.
-
----
-
-## Role-Based AI Skills (`agentskills.io` Standard)
-
-This repository includes a flat, portable skill architecture under `skills/<name>/SKILL.md` backed by [roles/manifest.json](./roles/manifest.json), [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json), [skills/README.md](./skills/README.md), and [templates/SKILL.template.md](./templates/SKILL.template.md).
-
-### 4 Role Packs + Core Shared Pack (29 Skills)
-
-| Pack | Guide | Skills |
-|---|---|---|
-| **Core (4)** | Shared across all roles | `stakeholder-discovery`, `stakeholder-alignment-comms`, `decision-log-adr`, `acceptance-criteria` |
-| **PM (9)** | [roles/pm.md](./roles/pm.md) | `product-strategy-okr`, `opportunity-discovery`, `competitive-battlecard`, `prd-authoring`, `user-story-slicing`, `prioritization-roadmap`, `pricing-packaging-monetization`, `metrics-experimentation`, `gtm-release-readiness` |
-| **BrSE (4)** | [roles/brse.md](./roles/brse.md) | `spec-gap-bridge`, `hou-ren-so-reporting`, `qna-clarification-sheet`, `offshore-qa-uat-bridge` |
-| **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
-| **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
-
-> **Status (29/29 ready — v2.0.0):** All 5 packs are `"status": "ready"` in `roles/manifest.json` — **Core Shared Pack (4)**, **PM Pack (9)**, **BrSE Pack (4)**, **PjM Pack (6)**, and **TPM Pack (6)**.
-
-### Example Workflow Chains
-
-- **PM (Discovery to Delivery):** `stakeholder-discovery` -> `opportunity-discovery` -> `prd-authoring` -> `user-story-slicing` -> `acceptance-criteria`
-- **BrSE (Spec Intake to UAT):** `spec-gap-bridge` -> `qna-clarification-sheet` -> `offshore-qa-uat-bridge` -> `hou-ren-so-reporting`
-- **PjM (Kickoff to Governance):** `project-charter-wbs` -> `sprint-capacity-forecasting` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
-- **TPM (RFC to Cutover):** `rfc-technical-scoping` -> `cross-team-dependency-map` -> `migration-cutover-runbook` -> `incident-postmortem-coe`
-
-### Installing Skills (v2.0.0 Quick Start)
-
-All 29 skills are `"status": "ready"` in `roles/manifest.json`. Install via CLI, Claude Code Plugin Marketplace, or direct copy into your agent runtime:
+All **29/29 skills** are `"status": "ready"` in [roles/manifest.json](./roles/manifest.json). Install via the Skills CLI, the Claude Code Plugin Marketplace, or direct copy into your agent runtime:
 
 ```bash
 # Skills CLI (agentskills.io — Antigravity, Cursor, Codex, OpenBot)
@@ -159,6 +24,8 @@ npx skills add dungnv05/pm-toolkit
 /plugin marketplace add dungnv05/pm-toolkit
 ```
 
+### Runtime Directory Mapping
+
 Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 
 | Runtime | Target Skills Directory |
@@ -169,9 +36,64 @@ Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 | **Codex** | `.codex/skills/<skill-name>/` (project) or `~/.codex/skills/<skill-name>/` (global) |
 | **Antigravity** | `.agents/skills/<skill-name>/` (or `npx skills add dungnv05/pm-toolkit`) |
 
-### Validating Skills & Hygiene
+---
 
-Run the Python 3 standard-library validator and unit tests locally:
+## 29-Skill Catalog
+
+Every skill lives in its own flat folder under `skills/<skill-name>/SKILL.md` (`<= 250` lines, trigger-first description, 8 structured sections including `## Next Skills` handoffs) and is registered in [roles/manifest.json](./roles/manifest.json) and [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json).
+
+| Pack | Role Guide | Skills |
+|---|---|---|
+| **Core (4)** | Shared across all roles ([skills/README.md](./skills/README.md)) | `stakeholder-discovery`, `stakeholder-alignment-comms`, `decision-log-adr`, `acceptance-criteria` |
+| **PM (9)** | [roles/pm.md](./roles/pm.md) | `product-strategy-okr`, `opportunity-discovery`, `competitive-battlecard`, `prd-authoring`, `user-story-slicing`, `prioritization-roadmap`, `pricing-packaging-monetization`, `metrics-experimentation`, `gtm-release-readiness` |
+| **BrSE (4)** | [roles/brse.md](./roles/brse.md) | `spec-gap-bridge`, `hou-ren-so-reporting`, `qna-clarification-sheet`, `offshore-qa-uat-bridge` |
+| **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
+| **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
+
+---
+
+## Example Workflow Chains
+
+Skills compose cleanly into end-to-end delivery chains via each skill's `## Next Skills` section:
+
+- **PM (Discovery to Delivery):** `stakeholder-discovery` -> `opportunity-discovery` -> `prd-authoring` -> `user-story-slicing` -> `acceptance-criteria`
+- **BrSE (Spec Intake to UAT):** `spec-gap-bridge` -> `qna-clarification-sheet` -> `offshore-qa-uat-bridge` -> `hou-ren-so-reporting`
+- **PjM (Kickoff to Governance):** `project-charter-wbs` -> `sprint-capacity-forecasting` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
+- **TPM (RFC to Cutover):** `rfc-technical-scoping` -> `cross-team-dependency-map` -> `migration-cutover-runbook` -> `incident-postmortem-coe`
+
+---
+
+## Who This Is For
+
+- **Product Managers (PM):** Standardize discovery, PRDs, story slicing, prioritization, pricing, experimentation, and GTM readiness across AI coding and writing agents.
+- **Bridge SEs (BrSE):** Bridge client and offshore engineering teams with structured spec-gap audits, Q&A clarification sheets, UAT triage, and Hou-Ren-So reporting.
+- **Project Managers (PjM):** Run predictable delivery with charters/WBS, sprint capacity forecasting, RAID logs, change request control, and executive health updates.
+- **Technical Program Managers (TPM):** Drive cross-team RFC scoping, dependency maps, execution drift audits, migration cutover runbooks, COE postmortems, and engineering program metrics.
+- **AI Agent Builders & Multi-Agent Teams:** Drop portable, validated `agentskills.io` workflows directly into OpenBot, Claude Code, Cursor, Codex, or Antigravity.
+
+---
+
+## Repo Structure & Validation / CI
+
+```text
+pm-toolkit/
+├── skills/                         # 29 flat MIT skills (skills/<name>/SKILL.md) + skills/README.md
+├── roles/                          # Role pack guides (pm.md, brse.md, pjm.md, tpm.md) + manifest.json
+├── .claude-plugin/marketplace.json # Claude Code Plugin Marketplace manifest
+├── templates/SKILL.template.md     # Standard 8-section skill authoring template
+├── scripts/
+│   ├── validate_skills.py          # Python 3 stdlib validator (frontmatter, manifest, marketplace, hygiene)
+│   └── test_validate_skills.py     # 15/15 stdlib unit tests covering validator & marketplace rules
+├── .github/workflows/
+│   └── validate-skills.yml         # GitHub Actions CI running validator + unit tests on push/PR
+├── CHANGELOG.md                    # Release history (v2.0.0)
+├── multi-agent-ops/                # Companion: Multi-Agent Ops Starter Kit (v2)
+├── notion-template/                # Companion: PM + QA Notion workspace schema & setup
+├── robot-playwright/               # Companion: Robot Framework + Playwright automation starter
+└── acceptance-prompts/             # Companion: LLM prompts for acceptance criteria
+```
+
+Run the zero-dependency Python 3 validator and unit test suite locally (also enforced in GitHub Actions via [.github/workflows/validate-skills.yml](./.github/workflows/validate-skills.yml)):
 
 ```bash
 python scripts/validate_skills.py
@@ -180,18 +102,26 @@ python -m unittest discover -s scripts -p "test_*.py"
 
 ---
 
-## Selling This Template
+## Companion Modules
 
-1. Build the Notion workspace using this repo and SETUP.md.
-2. Publish the template or create a landing page with your price and delivery instructions.
-3. Sell via Gumroad, LemonSqueezy, or Notion Template Gallery.
-4. Bundle this GitHub repo as a buyer bonus.
+Alongside the v2.0.0 AI Agent Skills Kit, this repository retains four standalone companion modules:
+
+| Module | Purpose | Entry Point |
+|---|---|---|
+| `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, 4 templates, and 8 role prompts | [multi-agent-ops/README.md](./multi-agent-ops/README.md) |
+| `notion-template/` | Schema and setup guide for a PM + QA Notion workspace (Sprint Stories, Test Cases, Bugs) | [notion-template/SETUP.md](./notion-template/SETUP.md) |
+| `robot-playwright/` | Hybrid browser automation starter using Robot Framework + Playwright | [robot-playwright/README.md](./robot-playwright/README.md) |
+| `acceptance-prompts/` | Copy-paste LLM prompts for generating structured acceptance criteria | [acceptance-prompts/README.md](./acceptance-prompts/README.md) |
+
+See [CHANGELOG.md](./CHANGELOG.md) for full release notes.
+
+---
 
 ## Feedback & Issues
 
-Open an issue at:  
+Found a bug, want a new skill, or have a workflow suggestion? Open an issue at:
 https://github.com/dungnv05/pm-toolkit/issues
 
 ## License
 
-MIT - feel free to reuse and modify.
+MIT — free to use, adapt, and redistribute.
