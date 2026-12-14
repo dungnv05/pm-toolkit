@@ -261,18 +261,29 @@ def validate_marketplace(repo_root: Path, skills_by_id: dict[str, dict[str, Any]
 
         if not isinstance(plugin.get("description"), str) or not plugin.get("description", "").strip():
             errors.append(f"{prefix} ({p_name}): missing or empty 'description'.")
-        if not isinstance(plugin.get("source"), str) or not plugin.get("source", "").strip():
+        source = plugin.get("source")
+        if not isinstance(source, str) or not source.strip():
             errors.append(f"{prefix} ({p_name}): missing or empty 'source'.")
+        else:
+            source_stripped = source.strip()
+            source_lower = source_stripped.lower()
+            if source_lower.startswith(("http://", "https://")):
+                errors.append(f"{prefix} ({p_name}): 'source' must be a local path, not a remote URL.")
+            elif ".." in Path(source_stripped.replace("\\", "/")).parts:
+                errors.append(f"{prefix} ({p_name}): 'source' must not contain path traversal ('..').")
         if plugin.get("license") != "MIT":
             errors.append(f"{prefix} ({p_name}): 'license' must be 'MIT'.")
 
         p_skills = plugin.get("skills")
         if not isinstance(p_skills, list) or any(not isinstance(s, str) or not s.strip() for s in p_skills):
             errors.append(f"{prefix} ({p_name}): 'skills' must be a list of non-empty skill IDs.")
-        elif skills_by_id and set(p_skills) != expected_pack_skills[p_name]:
-            errors.append(
-                f"{prefix} ({p_name}): 'skills' does not match roles/manifest.json pack '{p_name}'."
-            )
+        else:
+            if len(p_skills) != len(set(p_skills)):
+                errors.append(f"{prefix} ({p_name}): 'skills' contains duplicate skill IDs.")
+            if skills_by_id and set(p_skills) != expected_pack_skills[p_name]:
+                errors.append(
+                    f"{prefix} ({p_name}): 'skills' does not match roles/manifest.json pack '{p_name}'."
+                )
 
     for pack_id in VALID_PACKS:
         if pack_id not in seen_plugins:

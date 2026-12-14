@@ -136,7 +136,7 @@ This repository includes a flat, portable skill architecture under `skills/<name
 | **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
 | **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
 
-> **Status (23/29 ready):** The 4 **Core Shared Pack** skills (Phase 2a), 9 **PM Pack** skills (Phase 2b), 4 **BrSE Pack** skills (Phase 3), and 6 **PjM Pack** skills (Phase 4a) are `"status": "ready"` in `roles/manifest.json`; the remaining 6 **TPM Pack** skills are `"status": "planned"` and will be authored in Phase 4b.
+> **Status (29/29 ready — v2.0.0):** All 5 packs are `"status": "ready"` in `roles/manifest.json` — **Core Shared Pack (4)**, **PM Pack (9)**, **BrSE Pack (4)**, **PjM Pack (6)**, and **TPM Pack (6)**.
 
 ### Example Workflow Chains
 
@@ -145,12 +145,12 @@ This repository includes a flat, portable skill architecture under `skills/<name
 - **PjM (Kickoff to Governance):** `project-charter-wbs` -> `sprint-capacity-forecasting` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
 - **TPM (RFC to Cutover):** `rfc-technical-scoping` -> `cross-team-dependency-map` -> `migration-cutover-runbook` -> `incident-postmortem-coe`
 
-### Installing Skills
+### Installing Skills (v2.0.0 Quick Start)
 
-Once a skill is marked `"status": "ready"` in `roles/manifest.json`, install it using either cross-platform CLI or manual copy:
+All 29 skills are `"status": "ready"` in `roles/manifest.json`. Install via CLI, Claude Code Plugin Marketplace, or direct copy into your agent runtime:
 
 ```bash
-# Skills CLI (agentskills.io)
+# Skills CLI (agentskills.io — Antigravity, Cursor, Codex, OpenBot)
 npx skills add dungnv05/pm-toolkit
 ```
 
@@ -164,10 +164,10 @@ Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 | Runtime | Target Skills Directory |
 |---|---|
 | **OpenBot** | `<agent-workspace>/.agents/skills/<skill-name>/` |
-| **Claude Code** | `.claude/skills/<skill-name>/` (project) or `~/.claude/skills/<skill-name>/` (global) |
+| **Claude Code** | `.claude/skills/<skill-name>/` (project) or `~/.claude/skills/<skill-name>/` (global), or `/plugin marketplace add dungnv05/pm-toolkit` |
 | **Cursor** | `.cursor/skills/<skill-name>/` |
 | **Codex** | `.codex/skills/<skill-name>/` (project) or `~/.codex/skills/<skill-name>/` (global) |
-| **Antigravity** | `.agents/skills/<skill-name>/` |
+| **Antigravity** | `.agents/skills/<skill-name>/` (or `npx skills add dungnv05/pm-toolkit`) |
 
 ### Validating Skills & Hygiene
 

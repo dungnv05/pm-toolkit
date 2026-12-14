@@ -20,12 +20,12 @@ The **Technical Program Manager (TPM)** orchestrates **complex, cross-team techn
 ### TPM Pack Skills (`tpm`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `rfc-technical-scoping` | `planned` | Structure technical RFCs, NFRs, and system trade-offs |
-| `cross-team-dependency-map` | `planned` | Map critical-path dependencies, API contracts, and handoffs |
-| `execution-drift-audit` | `planned` | Detect schedule/scope/tech-debt drift early and plan recovery |
-| `migration-cutover-runbook` | `planned` | Build dry-run checklists, rollback triggers, and go/no-go gates |
-| `incident-postmortem-coe` | `planned` | Lead blameless 5-Whys postmortems and COE preventive actions |
-| `eng-program-metrics` | `planned` | Track DORA, reliability SLOs, predictability, and cycle time |
+| `rfc-technical-scoping` | `ready` | Structure technical RFCs, NFRs, and system trade-offs |
+| `cross-team-dependency-map` | `ready` | Map critical-path dependencies, API contracts, and handoffs |
+| `execution-drift-audit` | `ready` | Detect schedule/scope/tech-debt drift early and plan recovery |
+| `migration-cutover-runbook` | `ready` | Build dry-run checklists, rollback triggers, and go/no-go gates |
+| `incident-postmortem-coe` | `ready` | Lead blameless 5-Whys postmortems and COE preventive actions |
+| `eng-program-metrics` | `ready` | Track DORA, reliability SLOs, predictability, and cycle time |
 
 ## Recommended Workflow Chains
 

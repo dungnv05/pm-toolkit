@@ -314,6 +314,36 @@ class TestValidateSkills(unittest.TestCase):
             errors = validate_repo(root)
             self.assertTrue(any("does not match roles/manifest.json" in e for e in errors), errors)
 
+    def test_fail_marketplace_duplicate_skill_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest()
+            mp = _make_valid_marketplace(manifest)
+            mp["plugins"][0]["skills"] = ["stakeholder-discovery", "stakeholder-discovery"]
+            _write_repo(root, manifest, marketplace=mp)
+            errors = validate_repo(root)
+            self.assertTrue(any("duplicate skill IDs" in e for e in errors), errors)
+
+    def test_fail_marketplace_source_path_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest()
+            mp = _make_valid_marketplace(manifest)
+            mp["plugins"][0]["source"] = "../outside/skills"
+            _write_repo(root, manifest, marketplace=mp)
+            errors = validate_repo(root)
+            self.assertTrue(any("path traversal" in e for e in errors), errors)
+
+    def test_fail_marketplace_source_remote_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = _make_valid_manifest()
+            mp = _make_valid_marketplace(manifest)
+            mp["plugins"][0]["source"] = "HTTPS://example.com/skills"
+            _write_repo(root, manifest, marketplace=mp)
+            errors = validate_repo(root)
+            self.assertTrue(any("remote URL" in e for e in errors), errors)
+
     def test_fail_unregistered_skill_on_disk(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

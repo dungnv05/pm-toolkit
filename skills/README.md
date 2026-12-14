@@ -17,7 +17,7 @@ skills/
 
 - Folder names must be lowercase kebab-case (`a-z`, `0-9`, `-`), at most 64 characters, and match the `name` field in `SKILL.md` frontmatter.
 - Every skill in `skills/<skill-name>/SKILL.md` must be registered in `roles/manifest.json` with `"status": "ready"`.
-- Skills with `"status": "planned"` in `roles/manifest.json` are reserved for upcoming phases and do not have a `SKILL.md` on disk yet.
+- All **29/29 skills** across the 5 packs (`core`, `pm`, `brse`, `pjm`, `tpm`) are `"status": "ready"` in `roles/manifest.json` for v2.0.0.
 
 ## Frontmatter Rules
 

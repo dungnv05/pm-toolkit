@@ -273,7 +273,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Structure technical RFCs, architecture scoping docs, non-functional requirements, and engineering trade-offs.",
       "path": "skills/rfc-technical-scoping/SKILL.md"
     },
@@ -283,7 +283,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Map critical-path dependencies, API contracts, and handoff dates across multiple engineering teams.",
       "path": "skills/cross-team-dependency-map/SKILL.md"
     },
@@ -293,7 +293,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Detect schedule slippage, scope creep, and technical debt drift early and propose recovery plans.",
       "path": "skills/execution-drift-audit/SKILL.md"
     },
@@ -303,7 +303,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Create step-by-step data/service migration runbooks with dry-run checklists, rollback triggers, and go/no-go gates.",
       "path": "skills/migration-cutover-runbook/SKILL.md"
     },
@@ -313,7 +313,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Lead blameless incident postmortems and Correction of Error (COE) reviews with 5-Whys and preventive actions.",
       "path": "skills/incident-postmortem-coe/SKILL.md"
     },
@@ -323,7 +323,7 @@
       "roles": [
         "tpm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Track engineering program health using DORA, reliability SLOs, predictability, and cycle-time scorecards.",
       "path": "skills/eng-program-metrics/SKILL.md"
     }
