@@ -95,6 +95,10 @@ The two pillars are designed to run together:
 - **Attach skills to `TASK_BRIEF`:** Reference specific `skills/<skill-name>/SKILL.md` workflows in the `SKILLS:` field of a task brief so agents produce standardized artifacts (PRDs, RFCs, RAID logs, acceptance criteria, cutover runbooks) before hitting TA, Security, and QA gates.
 - **Chain across lanes:** Use each skill's `## Next Skills` handoff to move work cleanly from discovery and scoping into implementation and release governance.
 
+### On-Demand Skill Loading
+
+Each enabled skill adds a small fixed token cost (~40-60 tokens) to every turn. To keep context lean, enable only always-used skills and list occasional or project-specific skills in a lightweight index using [multi-agent-ops/templates/skills-index.md](./multi-agent-ops/templates/skills-index.md). On-demand skills have zero idle cost and require only a small index read plus the target `SKILL.md` when a task needs them; agents never toggle skills themselves, and any skill needed in 3+ tasks is escalated to the Orchestrator to enable permanently.
+
 ---
 
 ## Who This Is For

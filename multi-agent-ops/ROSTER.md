@@ -17,6 +17,7 @@
 ### 10 Core Rules
 
 1. **Skills first** — Load and follow applicable shared skills before starting work.
+   For skills not enabled by default, read [templates/skills-index.md](./templates/skills-index.md) only when needed and load that skill's `SKILL.md` for the current task only; never enable or disable skills yourself. If the same indexed skill is needed in 3+ tasks, ask Orchestrator to enable it permanently.
 2. **Route through Orchestrator** — All scoping, delegation, and acceptance route through Orchestrator. Exception: pure technical `Engineer <-> Gate` fix loops (`<= 2` rounds) with no AC or scope change.
 3. **1 task = 1 brief + 1 ledger row** — Every task has a unique `TASK_ID`, one `TASK_BRIEF`, and one row in `{LEDGER}` recording actual wall-clock minutes.
 4. **Lean, complete brief** — `<= 50 lines`, max 5 behavioral acceptance criteria (`AC1..AC5`) tagged `(machine)` or `(judgment)`. Executors never edit ACs.
