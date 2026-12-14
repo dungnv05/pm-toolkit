@@ -16,6 +16,7 @@ All-in-one starter kit for **product managers who also run QA**: a sellable Noti
 | `notion-template/` | Docs + schema to build the PM + QA Notion workspace |
 | `robot-playwright/` | Hybrid automation starter using Robot Framework + Playwright |
 | `acceptance-prompts/` | Copy-paste prompts for Notion AI / ChatGPT to generate acceptance criteria |
+| `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, templates, and 8 role prompts |
 
 ---
 
@@ -50,6 +51,11 @@ robot src/
 1. Open `acceptance-prompts/acceptance-criteria-prompts.md`.
 2. Copy a prompt into Notion AI or any LLM.
 3. Replace bracketed placeholders with your story details.
+
+### 4) Multi-Agent Operating System Starter Kit
+1. Open [multi-agent-ops/README.md](./multi-agent-ops/README.md) and replace the 10 configuration placeholders.
+2. Copy [multi-agent-ops/model-tiers.example.md](./multi-agent-ops/model-tiers.example.md) to `model-tiers.md` with your runtime model IDs.
+3. Load [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) and the 8 starter prompts in `multi-agent-ops/prompts/` into your agent platform.
 
 ---
 
@@ -102,6 +108,16 @@ Example test: `robot-playwright/src/login.robot`
 ## Acceptance Criteria Prompt Pack
 
 See `acceptance-prompts/README.md` for prompt templates and how to use them with an LLM.
+
+---
+
+## Multi-Agent Ops Starter Kit
+
+See [multi-agent-ops/README.md](./multi-agent-ops/README.md) for the full v2 Multi-Agent Operating System Starter Setup Kit:
+
+- **Playbook & Guardrails:** [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) (10 Core Rules, 8 roles, strict ownership, security/secret hygiene) and [multi-agent-ops/WORKFLOW.md](./multi-agent-ops/WORKFLOW.md) (Mermaid workflow, 5 modifiers, retry & 90% Safe-Stop).
+- **Templates (4):** `task-brief.md`, `report.md`, `compact-verdict.md`, and `decision-packet.md` under `multi-agent-ops/templates/`.
+- **Starter Role Prompts (8):** Ready-to-use prompts for Orchestrator, Engineer, Technical Architect, Security, QA, BA, Product Designer, and PM / Tracker under `multi-agent-ops/prompts/`.
 
 ---
 
