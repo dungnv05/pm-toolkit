@@ -23,9 +23,17 @@ Every skill lives in its own flat folder under `skills/<skill-name>/SKILL.md` (`
 All **29/29 skills** are `"status": "ready"` in [roles/manifest.json](./roles/manifest.json). Install via the Skills CLI, the Claude Code Plugin Marketplace, or direct copy into your agent runtime:
 
 ```bash
-# Skills CLI (agentskills.io — Antigravity, Cursor, Codex, OpenBot)
-npx skills add dungnv05/pm-toolkit
+# Skills CLI (agentskills.io — Antigravity, Claude Code, Cursor, Codex)
+# Target specific agent(s) with -a (omitting -a selects all auto-detected agents by default):
+npx skills add dungnv05/pm-toolkit -a claude-code
+npx skills add dungnv05/pm-toolkit -a cursor
+npx skills add dungnv05/pm-toolkit -a antigravity
+
+# Install a single skill into a specific agent:
+npx skills add dungnv05/pm-toolkit -a cursor --skill prd-authoring
 ```
+
+> **OpenBot note:** The `skills` CLI has no `openbot` target yet. Copy `skills/<skill-name>/` into `<agent-workspace>/.agents/skills/`, or run `npx skills add dungnv05/pm-toolkit -a antigravity` inside the agent workspace.
 
 ```text
 # Claude Code Plugin Marketplace
@@ -38,11 +46,11 @@ Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 
 | Runtime | Target Skills Directory |
 |---|---|
-| **OpenBot** | `<agent-workspace>/.agents/skills/<skill-name>/` |
+| **OpenBot** | `<agent-workspace>/.agents/skills/<skill-name>/` (manual copy, or `npx skills add dungnv05/pm-toolkit -a antigravity` inside the agent workspace) |
 | **Claude Code** | `.claude/skills/<skill-name>/` (project) or `~/.claude/skills/<skill-name>/` (global), or `/plugin marketplace add dungnv05/pm-toolkit` |
 | **Cursor** | `.cursor/skills/<skill-name>/` |
 | **Codex** | `.codex/skills/<skill-name>/` (project) or `~/.codex/skills/<skill-name>/` (global) |
-| **Antigravity** | `.agents/skills/<skill-name>/` (or `npx skills add dungnv05/pm-toolkit`) |
+| **Antigravity** | `.agents/skills/<skill-name>/` (or `npx skills add dungnv05/pm-toolkit -a antigravity`) |
 
 ### 29-Skill Catalog
 
