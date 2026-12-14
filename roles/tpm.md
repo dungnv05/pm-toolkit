@@ -12,10 +12,10 @@ The **Technical Program Manager (TPM)** orchestrates **complex, cross-team techn
 ### Core Shared Skills (`core`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `stakeholder-discovery` | `planned` | Map engineering leads, platform owners, and executive sponsors |
-| `stakeholder-alignment-comms` | `planned` | Align engineering and executive stakeholders on technical trade-offs and escalations |
-| `decision-log-adr` | `planned` | Record DACI/RAPID program decisions alongside lightweight architectural ADRs |
-| `acceptance-criteria` | `planned` | Define non-functional and operational readiness criteria |
+| `stakeholder-discovery` | `ready` | Map engineering leads, platform owners, and executive sponsors |
+| `stakeholder-alignment-comms` | `ready` | Align engineering and executive stakeholders on technical trade-offs and escalations |
+| `decision-log-adr` | `ready` | Record DACI/RAPID program decisions alongside lightweight architectural ADRs |
+| `acceptance-criteria` | `ready` | Define non-functional and operational readiness criteria |
 
 ### TPM Pack Skills (`tpm`)
 | Skill ID | Status | Focus |

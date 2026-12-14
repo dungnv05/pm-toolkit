@@ -12,10 +12,10 @@ The **Bridge Software Engineer (BrSE)** bridges onshore clients and offshore eng
 ### Core Shared Skills (`core`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `stakeholder-discovery` | `planned` | Map client and offshore stakeholders and approval chains |
-| `stakeholder-alignment-comms` | `planned` | Build Power x Interest maps, RACI alignment, escalations, and executive briefs |
-| `decision-log-adr` | `planned` | Capture DACI/RAPID delivery decisions alongside lightweight ADRs |
-| `acceptance-criteria` | `planned` | Convert client expectations into testable criteria |
+| `stakeholder-discovery` | `ready` | Map client and offshore stakeholders and approval chains |
+| `stakeholder-alignment-comms` | `ready` | Build Power x Interest maps, RACI alignment, escalations, and executive briefs |
+| `decision-log-adr` | `ready` | Capture DACI/RAPID delivery decisions alongside lightweight ADRs |
+| `acceptance-criteria` | `ready` | Convert client expectations into testable criteria |
 
 ### BrSE Pack Skills (`brse`)
 | Skill ID | Status | Focus |

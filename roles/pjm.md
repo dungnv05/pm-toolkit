@@ -12,10 +12,10 @@ The **Project Manager (PjM)** owns **predictable delivery**: establishing charte
 ### Core Shared Skills (`core`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `stakeholder-discovery` | `planned` | Map project sponsors, steering committees, and RACI owners |
-| `stakeholder-alignment-comms` | `planned` | Build Power x Interest maps, RACI alignment, difficult escalations, and sponsor briefs |
-| `decision-log-adr` | `planned` | Log DACI/RAPID governance, scope, and baseline decisions alongside lightweight ADRs |
-| `acceptance-criteria` | `planned` | Define milestone exit criteria and deliverable sign-off |
+| `stakeholder-discovery` | `ready` | Map project sponsors, steering committees, and RACI owners |
+| `stakeholder-alignment-comms` | `ready` | Build Power x Interest maps, RACI alignment, difficult escalations, and sponsor briefs |
+| `decision-log-adr` | `ready` | Log DACI/RAPID governance, scope, and baseline decisions alongside lightweight ADRs |
+| `acceptance-criteria` | `ready` | Define milestone exit criteria and deliverable sign-off |
 
 ### PjM Pack Skills (`pjm`)
 | Skill ID | Status | Focus |

@@ -29,7 +29,7 @@
       "id": "stakeholder-discovery",
       "pack": "core",
       "roles": ["pm", "brse", "pjm", "tpm"],
-      "status": "planned",
+      "status": "ready",
       "summary": "Map stakeholders, incentives, decision authority, and alignment risks before kicking off work.",
       "path": "skills/stakeholder-discovery/SKILL.md"
     },
@@ -37,7 +37,7 @@
       "id": "stakeholder-alignment-comms",
       "pack": "core",
       "roles": ["pm", "brse", "pjm", "tpm"],
-      "status": "planned",
+      "status": "ready",
       "summary": "Build Power x Interest maps, RACI alignment, difficult escalation messages, and audience-tailored executive briefs.",
       "path": "skills/stakeholder-alignment-comms/SKILL.md"
     },
@@ -45,7 +45,7 @@
       "id": "decision-log-adr",
       "pack": "core",
       "roles": ["pm", "brse", "pjm", "tpm"],
-      "status": "planned",
+      "status": "ready",
       "summary": "Capture durable DACI/RAPID product and program decisions alongside lightweight ADRs with options, trade-offs, and owners.",
       "path": "skills/decision-log-adr/SKILL.md"
     },
@@ -53,7 +53,7 @@
       "id": "acceptance-criteria",
       "pack": "core",
       "roles": ["pm", "brse", "pjm", "tpm"],
-      "status": "planned",
+      "status": "ready",
       "summary": "Write testable, unambiguous acceptance criteria with edge cases and verification checks.",
       "path": "skills/acceptance-criteria/SKILL.md"
     },

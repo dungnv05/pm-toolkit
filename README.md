@@ -136,7 +136,7 @@ This repository includes a flat, portable skill architecture under `skills/<name
 | **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
 | **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
 
-> All 29 skills are currently registered as `"status": "planned"` in `roles/manifest.json` (Phase 1b foundation) and will be authored incrementally in upcoming phases.
+> **Status (4/29 ready):** The 4 **Core Shared Pack** skills are `"status": "ready"` in `roles/manifest.json` (Phase 2a); the remaining 25 role-pack skills are `"status": "planned"` and will be authored incrementally in upcoming phases.
 
 ### Example Workflow Chains
 

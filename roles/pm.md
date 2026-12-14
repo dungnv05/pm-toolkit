@@ -12,10 +12,10 @@ The **Product Manager (PM)** owns **what** to build and **why**: aligning custom
 ### Core Shared Skills (`core`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `stakeholder-discovery` | `planned` | Map stakeholders, incentives, and decision authority |
-| `stakeholder-alignment-comms` | `planned` | Build Power x Interest maps, RACI alignment, escalations, and executive briefs |
-| `decision-log-adr` | `planned` | Record DACI/RAPID product and program decisions alongside lightweight ADRs |
-| `acceptance-criteria` | `planned` | Write testable acceptance criteria and edge cases |
+| `stakeholder-discovery` | `ready` | Map stakeholders, incentives, and decision authority |
+| `stakeholder-alignment-comms` | `ready` | Build Power x Interest maps, RACI alignment, escalations, and executive briefs |
+| `decision-log-adr` | `ready` | Record DACI/RAPID product and program decisions alongside lightweight ADRs |
+| `acceptance-criteria` | `ready` | Write testable acceptance criteria and edge cases |
 
 ### PM Pack Skills (`pm`)
 | Skill ID | Status | Focus |
