@@ -20,12 +20,12 @@ The **Project Manager (PjM)** owns **predictable delivery**: establishing charte
 ### PjM Pack Skills (`pjm`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `project-charter-wbs` | `planned` | Define project charter, milestones, WBS, and RACI matrix |
-| `sprint-capacity-forecasting` | `planned` | Forecast sprint capacity, velocity/throughput ranges, and commitment buffers |
-| `raid-risk-management` | `planned` | Track Risks, Assumptions, Issues, and Dependencies with mitigations |
-| `change-request-control` | `planned` | Assess scope, schedule, and budget impact of change requests |
-| `status-health-reporting` | `planned` | Produce RAG status reports, milestone burnup summaries, and steering-committee health digests |
-| `delivery-governance-retro` | `planned` | Run stage-gate reviews and sprint/release retrospectives |
+| `project-charter-wbs` | `ready` | Define project charter, milestones, WBS, and RACI matrix |
+| `sprint-capacity-forecasting` | `ready` | Forecast sprint capacity, velocity/throughput ranges, and commitment buffers |
+| `raid-risk-management` | `ready` | Track Risks, Assumptions, Issues, and Dependencies with mitigations |
+| `change-request-control` | `ready` | Assess scope, schedule, and budget impact of change requests |
+| `status-health-reporting` | `ready` | Produce RAG status reports, milestone burnup summaries, and steering-committee health digests |
+| `delivery-governance-retro` | `ready` | Run stage-gate reviews and sprint/release retrospectives |
 
 ## Recommended Workflow Chains
 

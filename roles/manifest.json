@@ -173,7 +173,7 @@
       "roles": [
         "brse"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Identify ambiguities, implicit assumptions, and locale/business-rule gaps between client specs and dev teams.",
       "path": "skills/spec-gap-bridge/SKILL.md"
     },
@@ -183,7 +183,7 @@
       "roles": [
         "brse"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Structure Report-Contact-Consult (Hou-Ren-So) updates, risk escalations, async timezone handoffs, and bilingual meeting minutes.",
       "path": "skills/hou-ren-so-reporting/SKILL.md"
     },
@@ -193,7 +193,7 @@
       "roles": [
         "brse"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Build traceable Q&A clarification sheets with proposed options, impact analysis, and client sign-off tracking.",
       "path": "skills/qna-clarification-sheet/SKILL.md"
     },
@@ -203,7 +203,7 @@
       "roles": [
         "brse"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Align offshore QA and client UAT on defect severity, reproduction evidence, and release sign-off criteria.",
       "path": "skills/offshore-qa-uat-bridge/SKILL.md"
     },
@@ -213,7 +213,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Define project charters, milestones, work breakdown structures (WBS), and RACI ownership matrices.",
       "path": "skills/project-charter-wbs/SKILL.md"
     },
@@ -223,7 +223,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Forecast sprint capacity, velocity/throughput ranges, PTO/interrupt buffers, and realistic commitment targets.",
       "path": "skills/sprint-capacity-forecasting/SKILL.md"
     },
@@ -233,7 +233,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Maintain Risks, Assumptions, Issues, and Dependencies (RAID) logs with probability, impact, and mitigation owners.",
       "path": "skills/raid-risk-management/SKILL.md"
     },
@@ -243,7 +243,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Evaluate scope, schedule, and budget impacts of change requests and prepare formal approval packets.",
       "path": "skills/change-request-control/SKILL.md"
     },
@@ -253,7 +253,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Produce RAG (Red/Amber/Green) status reports, milestone burnup summaries, and steering-committee health digests.",
       "path": "skills/status-health-reporting/SKILL.md"
     },
@@ -263,7 +263,7 @@
       "roles": [
         "pjm"
       ],
-      "status": "planned",
+      "status": "ready",
       "summary": "Facilitate sprint/release retrospectives, stage-gate reviews, and continuous delivery improvement actions.",
       "path": "skills/delivery-governance-retro/SKILL.md"
     },

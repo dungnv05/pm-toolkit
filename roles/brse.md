@@ -20,10 +20,10 @@ The **Bridge Software Engineer (BrSE)** bridges onshore clients and offshore eng
 ### BrSE Pack Skills (`brse`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `spec-gap-bridge` | `planned` | Detect ambiguities, implicit assumptions, and locale/business-rule gaps |
-| `hou-ren-so-reporting` | `planned` | Structure Hou-Ren-So updates, risk escalations, async timezone handoffs, and bilingual meeting minutes |
-| `qna-clarification-sheet` | `planned` | Maintain traceable Q&A sheets with proposed options and client sign-off |
-| `offshore-qa-uat-bridge` | `planned` | Align offshore QA and client UAT on severity, evidence, and release gates |
+| `spec-gap-bridge` | `ready` | Detect ambiguities, implicit assumptions, and locale/business-rule gaps |
+| `hou-ren-so-reporting` | `ready` | Structure Hou-Ren-So updates, risk escalations, async timezone handoffs, and bilingual meeting minutes |
+| `qna-clarification-sheet` | `ready` | Maintain traceable Q&A sheets with proposed options and client sign-off |
+| `offshore-qa-uat-bridge` | `ready` | Align offshore QA and client UAT on severity, evidence, and release gates |
 
 ## Recommended Workflow Chains
 
