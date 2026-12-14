@@ -113,9 +113,7 @@ pm-toolkit/
 │   └── test_validate_skills.py     # 15/15 stdlib unit tests covering validator & marketplace rules
 ├── .github/workflows/
 │   └── validate-skills.yml         # GitHub Actions CI running validator + unit tests on push/PR
-├── CHANGELOG.md                    # Release history
-├── robot-playwright/               # Extra: Robot Framework + Playwright automation starter
-└── acceptance-prompts/             # Extra: LLM prompts for acceptance criteria
+└── CHANGELOG.md                    # Release history
 ```
 
 Run the zero-dependency Python 3 validator and unit test suite locally (also enforced in GitHub Actions via [.github/workflows/validate-skills.yml](./.github/workflows/validate-skills.yml)):
@@ -124,17 +122,6 @@ Run the zero-dependency Python 3 validator and unit test suite locally (also enf
 python scripts/validate_skills.py
 python -m unittest discover -s scripts -p "test_*.py"
 ```
-
----
-
-## QA & Prompt Extras
-
-This repository also includes two lightweight standalone extras:
-
-| Module | Purpose | Entry Point |
-|---|---|---|
-| `robot-playwright/` | Hybrid browser automation starter using Robot Framework + Playwright | [robot-playwright/README.md](./robot-playwright/README.md) |
-| `acceptance-prompts/` | Copy-paste LLM prompts for generating structured acceptance criteria | [acceptance-prompts/README.md](./acceptance-prompts/README.md) |
 
 See [CHANGELOG.md](./CHANGELOG.md) for full release notes.
 
