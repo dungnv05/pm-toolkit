@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "agentskills.io",
+  "license": "MIT",
+  "packs": {
+    "core": {
+      "name": "Core Shared Pack",
+      "description": "Foundational discovery, communication, decision logging, and acceptance criteria skills shared across all roles."
+    },
+    "pm": {
+      "name": "Product Manager Pack",
+      "description": "Product strategy, opportunity discovery, PRDs, roadmap prioritization, experimentation, and GTM readiness."
+    },
+    "brse": {
+      "name": "Bridge Software Engineer Pack",
+      "description": "Cross-border spec alignment, Hou-Ren-So reporting, Q&A clarification sheets, offshore QA/UAT bridging, and distributed team sync."
+    },
+    "pjm": {
+      "name": "Project Manager Pack",
+      "description": "Project charters, WBS, RAID risk management, change request control, status health reporting, and delivery governance."
+    },
+    "tpm": {
+      "name": "Technical Program Manager Pack",
+      "description": "Technical RFC scoping, cross-team dependency mapping, execution drift audits, migration cutovers, incident postmortems, and engineering program metrics."
+    }
+  },
+  "skills": [
+    {
+      "id": "stakeholder-discovery",
+      "pack": "core",
+      "roles": ["pm", "brse", "pjm", "tpm"],
+      "status": "planned",
+      "summary": "Map stakeholders, incentives, decision authority, and alignment risks before kicking off work.",
+      "path": "skills/stakeholder-discovery/SKILL.md"
+    },
+    {
+      "id": "stakeholder-comms",
+      "pack": "core",
+      "roles": ["pm", "brse", "pjm", "tpm"],
+      "status": "planned",
+      "summary": "Draft concise, audience-tailored executive updates, escalations, and alignment briefs.",
+      "path": "skills/stakeholder-comms/SKILL.md"
+    },
+    {
+      "id": "decision-log-adr",
+      "pack": "core",
+      "roles": ["pm", "brse", "pjm", "tpm"],
+      "status": "planned",
+      "summary": "Capture durable product, delivery, and architectural decisions with options, trade-offs, and owners.",
+      "path": "skills/decision-log-adr/SKILL.md"
+    },
+    {
+      "id": "acceptance-criteria",
+      "pack": "core",
+      "roles": ["pm", "brse", "pjm", "tpm"],
+      "status": "planned",
+      "summary": "Write testable, unambiguous acceptance criteria with edge cases and verification checks.",
+      "path": "skills/acceptance-criteria/SKILL.md"
+    },
+    {
+      "id": "product-strategy-okr",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Translate product vision into quarterly OKRs, strategic bets, and measurable north-star metrics.",
+      "path": "skills/product-strategy-okr/SKILL.md"
+    },
+    {
+      "id": "opportunity-discovery",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Synthesize user research, feedback, and market signals into structured opportunity solution trees.",
+      "path": "skills/opportunity-discovery/SKILL.md"
+    },
+    {
+      "id": "prd-authoring",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Author lean, evidence-backed Product Requirements Documents with clear scope, non-goals, and success metrics.",
+      "path": "skills/prd-authoring/SKILL.md"
+    },
+    {
+      "id": "prioritization-roadmap",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Score and sequence initiatives using RICE/WSJF trade-offs into an outcome-driven roadmap.",
+      "path": "skills/prioritization-roadmap/SKILL.md"
+    },
+    {
+      "id": "metrics-experimentation",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Design KPI trees, A/B experiment hypotheses, guardrails, and rollout evaluation criteria.",
+      "path": "skills/metrics-experimentation/SKILL.md"
+    },
+    {
+      "id": "gtm-release-readiness",
+      "pack": "pm",
+      "roles": ["pm"],
+      "status": "planned",
+      "summary": "Coordinate launch checklists, enablement docs, messaging, and post-launch monitoring plans.",
+      "path": "skills/gtm-release-readiness/SKILL.md"
+    },
+    {
+      "id": "spec-gap-bridge",
+      "pack": "brse",
+      "roles": ["brse"],
+      "status": "planned",
+      "summary": "Identify ambiguities, implicit assumptions, and locale/business-rule gaps between client specs and dev teams.",
+      "path": "skills/spec-gap-bridge/SKILL.md"
+    },
+    {
+      "id": "hou-ren-so-reporting",
+      "pack": "brse",
+      "roles": ["brse"],
+      "status": "planned",
+      "summary": "Structure timely Report-Contact-Consult (Hou-Ren-So) updates and risk escalations for Japanese and global clients.",
+      "path": "skills/hou-ren-so-reporting/SKILL.md"
+    },
+    {
+      "id": "qna-clarification-sheet",
+      "pack": "brse",
+      "roles": ["brse"],
+      "status": "planned",
+      "summary": "Build traceable Q&A clarification sheets with proposed options, impact analysis, and client sign-off tracking.",
+      "path": "skills/qna-clarification-sheet/SKILL.md"
+    },
+    {
+      "id": "offshore-qa-uat-bridge",
+      "pack": "brse",
+      "roles": ["brse"],
+      "status": "planned",
+      "summary": "Align offshore QA and client UAT on defect severity, reproduction evidence, and release sign-off criteria.",
+      "path": "skills/offshore-qa-uat-bridge/SKILL.md"
+    },
+    {
+      "id": "distributed-team-sync",
+      "pack": "brse",
+      "roles": ["brse"],
+      "status": "planned",
+      "summary": "Run asynchronous handoffs, bilingual meeting minutes, and timezone-friendly action tracking across sites.",
+      "path": "skills/distributed-team-sync/SKILL.md"
+    },
+    {
+      "id": "project-charter-wbs",
+      "pack": "pjm",
+      "roles": ["pjm"],
+      "status": "planned",
+      "summary": "Define project charters, milestones, work breakdown structures (WBS), and RACI ownership matrices.",
+      "path": "skills/project-charter-wbs/SKILL.md"
+    },
+    {
+      "id": "raid-risk-management",
+      "pack": "pjm",
+      "roles": ["pjm"],
+      "status": "planned",
+      "summary": "Maintain Risks, Assumptions, Issues, and Dependencies (RAID) logs with probability, impact, and mitigation owners.",
+      "path": "skills/raid-risk-management/SKILL.md"
+    },
+    {
+      "id": "change-request-control",
+      "pack": "pjm",
+      "roles": ["pjm"],
+      "status": "planned",
+      "summary": "Evaluate scope, schedule, and budget impacts of change requests and prepare formal approval packets.",
+      "path": "skills/change-request-control/SKILL.md"
+    },
+    {
+      "id": "status-health-reporting",
+      "pack": "pjm",
+      "roles": ["pjm"],
+      "status": "planned",
+      "summary": "Produce weekly RAG (Red/Amber/Green) status reports with burn-down, blockers, and decisions needed.",
+      "path": "skills/status-health-reporting/SKILL.md"
+    },
+    {
+      "id": "delivery-governance-retro",
+      "pack": "pjm",
+      "roles": ["pjm"],
+      "status": "planned",
+      "summary": "Facilitate sprint/release retrospectives, stage-gate reviews, and continuous delivery improvement actions.",
+      "path": "skills/delivery-governance-retro/SKILL.md"
+    },
+    {
+      "id": "rfc-technical-scoping",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Structure technical RFCs, architecture scoping docs, non-functional requirements, and engineering trade-offs.",
+      "path": "skills/rfc-technical-scoping/SKILL.md"
+    },
+    {
+      "id": "cross-team-dependency-map",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Map critical-path dependencies, API contracts, and handoff dates across multiple engineering teams.",
+      "path": "skills/cross-team-dependency-map/SKILL.md"
+    },
+    {
+      "id": "execution-drift-audit",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Detect schedule slippage, scope creep, and technical debt drift early and propose recovery plans.",
+      "path": "skills/execution-drift-audit/SKILL.md"
+    },
+    {
+      "id": "migration-cutover-runbook",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Create step-by-step data/service migration runbooks with dry-run checklists, rollback triggers, and go/no-go gates.",
+      "path": "skills/migration-cutover-runbook/SKILL.md"
+    },
+    {
+      "id": "incident-postmortem-coe",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Lead blameless incident postmortems and Correction of Error (COE) reviews with 5-Whys and preventive actions.",
+      "path": "skills/incident-postmortem-coe/SKILL.md"
+    },
+    {
+      "id": "eng-program-metrics",
+      "pack": "tpm",
+      "roles": ["tpm"],
+      "status": "planned",
+      "summary": "Track engineering program health using DORA, reliability SLOs, predictability, and cycle-time scorecards.",
+      "path": "skills/eng-program-metrics/SKILL.md"
+    }
+  ]
+}

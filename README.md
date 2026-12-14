@@ -17,6 +17,7 @@ All-in-one starter kit for **product managers who also run QA**: a sellable Noti
 | `robot-playwright/` | Hybrid automation starter using Robot Framework + Playwright |
 | `acceptance-prompts/` | Copy-paste prompts for Notion AI / ChatGPT to generate acceptance criteria |
 | `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, templates, and 8 role prompts |
+| `skills/` & `roles/` | Role-based AI skill architecture (`agentskills.io` standard): 4 role guides, 26-skill manifest, template, and stdlib validator |
 
 ---
 
@@ -118,6 +119,52 @@ See [multi-agent-ops/README.md](./multi-agent-ops/README.md) for the full v2 Mul
 - **Playbook & Guardrails:** [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) (10 Core Rules, 8 roles, strict ownership, security/secret hygiene) and [multi-agent-ops/WORKFLOW.md](./multi-agent-ops/WORKFLOW.md) (Mermaid workflow, 5 modifiers, retry & 90% Safe-Stop).
 - **Templates (4):** `task-brief.md`, `report.md`, `compact-verdict.md`, and `decision-packet.md` under `multi-agent-ops/templates/`.
 - **Starter Role Prompts (8):** Ready-to-use prompts for Orchestrator, Engineer, Technical Architect, Security, QA, BA, Product Designer, and PM / Tracker under `multi-agent-ops/prompts/`.
+
+---
+
+## Role-Based AI Skills (`agentskills.io` Standard)
+
+This repository includes a flat, portable skill architecture under `skills/<name>/SKILL.md` backed by [roles/manifest.json](./roles/manifest.json), [skills/README.md](./skills/README.md), and [templates/SKILL.template.md](./templates/SKILL.template.md).
+
+### 4 Role Packs + Core Shared Pack (26 Skills)
+
+| Pack | Guide | Skills |
+|---|---|---|
+| **Core (4)** | Shared across all roles | `stakeholder-discovery`, `stakeholder-comms`, `decision-log-adr`, `acceptance-criteria` |
+| **PM (6)** | [roles/pm.md](./roles/pm.md) | `product-strategy-okr`, `opportunity-discovery`, `prd-authoring`, `prioritization-roadmap`, `metrics-experimentation`, `gtm-release-readiness` |
+| **BrSE (5)** | [roles/brse.md](./roles/brse.md) | `spec-gap-bridge`, `hou-ren-so-reporting`, `qna-clarification-sheet`, `offshore-qa-uat-bridge`, `distributed-team-sync` |
+| **PjM (5)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
+| **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
+
+> All 26 skills are currently registered as `"status": "planned"` in `roles/manifest.json` (Phase 1 foundation) and will be authored incrementally in upcoming phases.
+
+### Example Workflow Chains
+
+- **PM (Discovery to PRD):** `stakeholder-discovery` -> `opportunity-discovery` -> `prd-authoring` -> `acceptance-criteria`
+- **BrSE (Spec Intake to UAT):** `spec-gap-bridge` -> `qna-clarification-sheet` -> `offshore-qa-uat-bridge` -> `hou-ren-so-reporting`
+- **PjM (Kickoff to Governance):** `project-charter-wbs` -> `raid-risk-management` -> `status-health-reporting` -> `delivery-governance-retro`
+- **TPM (RFC to Cutover):** `rfc-technical-scoping` -> `cross-team-dependency-map` -> `migration-cutover-runbook` -> `incident-postmortem-coe`
+
+### Installing Skills
+
+Once a skill is marked `"status": "ready"` in `roles/manifest.json`, copy its folder `skills/<skill-name>/` into your runtime's skills directory:
+
+| Runtime | Target Skills Directory |
+|---|---|
+| **OpenBot** | `<agent-workspace>/.agents/skills/<skill-name>/` |
+| **Claude Code** | `.claude/skills/<skill-name>/` (project) or `~/.claude/skills/<skill-name>/` (global) |
+| **Cursor** | `.cursor/skills/<skill-name>/` |
+| **Codex** | `.codex/skills/<skill-name>/` (project) or `~/.codex/skills/<skill-name>/` (global) |
+| **Antigravity** | `.agents/skills/<skill-name>/` |
+
+### Validating Skills & Hygiene
+
+Run the Python 3 standard-library validator and unit tests locally:
+
+```bash
+python scripts/validate_skills.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
 
 ---
 

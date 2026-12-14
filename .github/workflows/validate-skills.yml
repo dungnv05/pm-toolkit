@@ -1,0 +1,30 @@
+name: Validate Skills
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run skills validator
+        run: python scripts/validate_skills.py
+
+      - name: Run validator unit tests
+        run: python -m unittest discover -s scripts -p "test_*.py"

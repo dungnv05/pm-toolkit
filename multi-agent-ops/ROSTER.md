@@ -83,6 +83,13 @@ Optional engineering and discovery skills from [mattpocock/skills](https://githu
 | `diagnosing-bugs` | Structured root-cause diagnosis for hard bugs and regressions | **Engineer**, **QA** |
 | `pr` | Concise, structured pull request descriptions | **Engineer** |
 
+### Role-Based PM Toolkit Skills (`roles/` & `skills/`)
+
+For product, bridge, project, and technical program delivery workflows following the `agentskills.io` flat `skills/<name>/SKILL.md` standard, see:
+
+- **Skill Architecture & Rules:** [skills/README.md](../skills/README.md) and [templates/SKILL.template.md](../templates/SKILL.template.md)
+- **Catalog & Role Guides:** [roles/manifest.json](../roles/manifest.json) (26 skills across `core`, `pm`, `brse`, `pjm`, `tpm`) plus [roles/pm.md](../roles/pm.md), [roles/brse.md](../roles/brse.md), [roles/pjm.md](../roles/pjm.md), and [roles/tpm.md](../roles/tpm.md)
+
 ---
 
 ## 5. Permissions, Security & Secret Hygiene
