@@ -1,6 +1,6 @@
 # PM + QA Automation Toolkit
 
-![GitHub release](https://img.shields.io/github/v/release/dungnv05/pm-qa-automation-toolkit)  
+![GitHub release](https://img.shields.io/github/v/release/dungnv05/pm-toolkit)  
 ![License](https://img.shields.io/badge/license-MIT-blue)  
 ![Notion](https://img.shields.io/badge/Notion-Template-black)  
 ![Robot Framework](https://img.shields.io/badge/Robot%20Framework-6%2B-green)  
@@ -38,8 +38,8 @@ All-in-one starter kit for **product managers who also run QA**: a sellable Noti
 
 ### 2) Run Automation Starter
 ```bash
-git clone https://github.com/dungnv05/pm-qa-automation-toolkit.git
-cd pm-qa-automation-toolkit/robot-playwright
+git clone https://github.com/dungnv05/pm-toolkit.git
+cd pm-toolkit/robot-playwright
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -131,7 +131,7 @@ See [multi-agent-ops/README.md](./multi-agent-ops/README.md) for the full v2 Mul
 ## Feedback & Issues
 
 Open an issue at:  
-https://github.com/dungnv05/pm-qa-automation-toolkit/issues
+https://github.com/dungnv05/pm-toolkit/issues
 
 ## License
 
