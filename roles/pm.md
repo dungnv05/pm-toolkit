@@ -20,15 +20,15 @@ The **Product Manager (PM)** owns **what** to build and **why**: aligning custom
 ### PM Pack Skills (`pm`)
 | Skill ID | Status | Focus |
 |---|---|---|
-| `product-strategy-okr` | `planned` | Translate vision into quarterly OKRs and north-star metrics |
-| `opportunity-discovery` | `planned` | Synthesize user research into opportunity solution trees |
-| `competitive-battlecard` | `planned` | Build competitor teardowns, positioning matrices, and sales enablement battlecards |
-| `prd-authoring` | `planned` | Author lean, evidence-backed PRDs with clear non-goals |
-| `user-story-slicing` | `planned` | Split epics into vertical INVEST stories and story maps before acceptance criteria |
-| `prioritization-roadmap` | `planned` | Score and sequence initiatives (RICE/WSJF) into a roadmap |
-| `pricing-packaging-monetization` | `planned` | Design pricing tiers, value metrics, packaging boundaries, and unit-economics checks |
-| `metrics-experimentation` | `planned` | Design KPI trees, A/B hypotheses, and rollout guardrails |
-| `gtm-release-readiness` | `planned` | Coordinate launch checklists, enablement, and post-launch checks |
+| `product-strategy-okr` | `ready` | Translate vision into quarterly OKRs and north-star metrics |
+| `opportunity-discovery` | `ready` | Synthesize user research into opportunity solution trees |
+| `competitive-battlecard` | `ready` | Build competitor teardowns, positioning matrices, and sales enablement battlecards |
+| `prd-authoring` | `ready` | Author lean, evidence-backed PRDs with clear non-goals |
+| `user-story-slicing` | `ready` | Split epics into vertical INVEST stories and story maps before acceptance criteria |
+| `prioritization-roadmap` | `ready` | Score and sequence initiatives (RICE/WSJF) into a roadmap |
+| `pricing-packaging-monetization` | `ready` | Design pricing tiers, value metrics, packaging boundaries, and unit-economics checks |
+| `metrics-experimentation` | `ready` | Design KPI trees, A/B hypotheses, and rollout guardrails |
+| `gtm-release-readiness` | `ready` | Coordinate launch checklists, enablement, and post-launch checks |
 
 ## Recommended Workflow Chains
 
