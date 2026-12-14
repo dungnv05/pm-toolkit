@@ -1,16 +1,24 @@
-# PM Toolkit — AI Agent Skills Kit for PM, BrSE, PjM & TPM
+# PM Toolkit — Multi-Agent Operating System & Role-Based AI Agent Skills
 
 ![Release](https://img.shields.io/badge/release-v2.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Standard](https://img.shields.io/badge/standard-agentskills.io-purple)
 ![Skills](https://img.shields.io/badge/skills-29%20ready-brightgreen)
+![Multi-Agent OS](https://img.shields.io/badge/Multi--Agent%20OS-8%20roles%20%7C%205%20lanes-indigo)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-black)
 
-An open, MIT-licensed **AI Agent Skills Kit** containing **29 production-ready English skills** for **Product Managers (PM)**, **Bridge SEs (BrSE)**, **Project Managers (PjM)**, and **Technical Program Managers (TPM)**. Built on the flat [agentskills.io](https://agentskills.io) standard and packaged for **OpenBot**, **Claude Code**, **Cursor**, **Codex**, and **Antigravity**.
+An open, MIT-licensed toolkit built around **two core pillars** for modern AI-assisted software delivery:
+
+1. **Role-Based AI Agent Skills (29 MIT Skills):** Portable `agentskills.io` workflows for **Product Managers (PM)**, **Bridge SEs (BrSE)**, **Project Managers (PjM)**, and **Technical Program Managers (TPM)**, packaged for **OpenBot**, **Claude Code**, **Cursor**, **Codex**, and **Antigravity**.
+2. **Multi-Agent Operating System (`multi-agent-ops/`):** A complete governance and execution framework (8 roles, 10 Core Rules, 5 delivery lanes, 90% Safe-Stop, 4 templates, and 8 role prompts) that coordinates specialized AI agents end-to-end.
 
 ---
 
-## Quick Start
+## Pillar 1: Role-Based AI Agent Skills (29 MIT Skills)
+
+Every skill lives in its own flat folder under `skills/<skill-name>/SKILL.md` (`<= 250` lines, trigger-first description, 8 structured sections including `## Next Skills` handoffs) and is registered in [roles/manifest.json](./roles/manifest.json) and [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json).
+
+### Quick Start
 
 All **29/29 skills** are `"status": "ready"` in [roles/manifest.json](./roles/manifest.json). Install via the Skills CLI, the Claude Code Plugin Marketplace, or direct copy into your agent runtime:
 
@@ -36,11 +44,7 @@ Or copy `skills/<skill-name>/` directly into your runtime's skills directory:
 | **Codex** | `.codex/skills/<skill-name>/` (project) or `~/.codex/skills/<skill-name>/` (global) |
 | **Antigravity** | `.agents/skills/<skill-name>/` (or `npx skills add dungnv05/pm-toolkit`) |
 
----
-
-## 29-Skill Catalog
-
-Every skill lives in its own flat folder under `skills/<skill-name>/SKILL.md` (`<= 250` lines, trigger-first description, 8 structured sections including `## Next Skills` handoffs) and is registered in [roles/manifest.json](./roles/manifest.json) and [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json).
+### 29-Skill Catalog
 
 | Pack | Role Guide | Skills |
 |---|---|---|
@@ -50,9 +54,7 @@ Every skill lives in its own flat folder under `skills/<skill-name>/SKILL.md` (`
 | **PjM (6)** | [roles/pjm.md](./roles/pjm.md) | `project-charter-wbs`, `sprint-capacity-forecasting`, `raid-risk-management`, `change-request-control`, `status-health-reporting`, `delivery-governance-retro` |
 | **TPM (6)** | [roles/tpm.md](./roles/tpm.md) | `rfc-technical-scoping`, `cross-team-dependency-map`, `execution-drift-audit`, `migration-cutover-runbook`, `incident-postmortem-coe`, `eng-program-metrics` |
 
----
-
-## Example Workflow Chains
+### Example Workflow Chains
 
 Skills compose cleanly into end-to-end delivery chains via each skill's `## Next Skills` section:
 
@@ -63,13 +65,37 @@ Skills compose cleanly into end-to-end delivery chains via each skill's `## Next
 
 ---
 
+## Pillar 2: Multi-Agent Operating System (`multi-agent-ops/`)
+
+[multi-agent-ops/](./multi-agent-ops/README.md) is a modular Multi-Agent Operating System Starter Setup Kit (v2) for orchestrating specialized AI agents with clear boundaries, independent review gates, and predictable handoffs.
+
+### What's Included
+
+| Component | Purpose | Entry Point |
+|---|---|---|
+| **Team Roster & Governance** | 10 Core Rules, 8 defined agent roles (Orchestrator, BA, Technical Architect, Senior Engineer, QA, Security, Product Designer, PM Bot), and ownership boundaries | [multi-agent-ops/ROSTER.md](./multi-agent-ops/ROSTER.md) |
+| **Delivery Workflow & Lanes** | 5 execution lanes (`micro-fix`, `code-lite`, `code-full`, `design-only`, `ops-research`), commit-SHA gate verification, direct technical fix loops, and the 90% Safe-Stop rule | [multi-agent-ops/WORKFLOW.md](./multi-agent-ops/WORKFLOW.md) |
+| **4 Operational Templates** | Ready-to-use `TASK_BRIEF`, `AGENT_OUTPUT_CONTRACT`, `RESUME`, and `GATE_LOG` templates | [multi-agent-ops/templates/](./multi-agent-ops/templates/) |
+| **8 Role Prompts** | Copy-paste system prompts for every role in the roster | [multi-agent-ops/prompts/](./multi-agent-ops/prompts/) |
+| **Model Tiering Guide** | Example model-to-role routing for balancing cost, speed, and reasoning depth | [multi-agent-ops/model-tiers.example.md](./multi-agent-ops/model-tiers.example.md) |
+
+### How the 29 Skills Plug Into the Multi-Agent OS
+
+The two pillars are designed to run together:
+
+- **Assign role packs to roster agents:** Equip your BA/PM agent with `Core + PM`, your Bridge SE agent with `Core + BrSE`, your PM Bot / delivery coordinator with `Core + PjM`, and your Technical Architect / TPM agent with `Core + TPM`.
+- **Attach skills to `TASK_BRIEF`:** Reference specific `skills/<skill-name>/SKILL.md` workflows in the `SKILLS:` field of a task brief so agents produce standardized artifacts (PRDs, RFCs, RAID logs, acceptance criteria, cutover runbooks) before hitting TA, Security, and QA gates.
+- **Chain across lanes:** Use each skill's `## Next Skills` handoff to move work cleanly from discovery and scoping into implementation and release governance.
+
+---
+
 ## Who This Is For
 
 - **Product Managers (PM):** Standardize discovery, PRDs, story slicing, prioritization, pricing, experimentation, and GTM readiness across AI coding and writing agents.
 - **Bridge SEs (BrSE):** Bridge client and offshore engineering teams with structured spec-gap audits, Q&A clarification sheets, UAT triage, and Hou-Ren-So reporting.
 - **Project Managers (PjM):** Run predictable delivery with charters/WBS, sprint capacity forecasting, RAID logs, change request control, and executive health updates.
 - **Technical Program Managers (TPM):** Drive cross-team RFC scoping, dependency maps, execution drift audits, migration cutover runbooks, COE postmortems, and engineering program metrics.
-- **AI Agent Builders & Multi-Agent Teams:** Drop portable, validated `agentskills.io` workflows directly into OpenBot, Claude Code, Cursor, Codex, or Antigravity.
+- **AI Agent Builders & Multi-Agent Teams:** Combine validated `agentskills.io` workflows with a turnkey Multi-Agent Operating System in OpenBot, Claude Code, Cursor, Codex, or Antigravity.
 
 ---
 
@@ -77,20 +103,19 @@ Skills compose cleanly into end-to-end delivery chains via each skill's `## Next
 
 ```text
 pm-toolkit/
-├── skills/                         # 29 flat MIT skills (skills/<name>/SKILL.md) + skills/README.md
-├── roles/                          # Role pack guides (pm.md, brse.md, pjm.md, tpm.md) + manifest.json
-├── .claude-plugin/marketplace.json # Claude Code Plugin Marketplace manifest
-├── templates/SKILL.template.md     # Standard 8-section skill authoring template
+├── skills/                         # Pillar 1: 29 flat MIT skills (skills/<name>/SKILL.md) + skills/README.md
+├── roles/                          # Pillar 1: Role pack guides (pm.md, brse.md, pjm.md, tpm.md) + manifest.json
+├── .claude-plugin/marketplace.json # Pillar 1: Claude Code Plugin Marketplace manifest
+├── templates/SKILL.template.md     # Pillar 1: Standard 8-section skill authoring template
+├── multi-agent-ops/                # Pillar 2: Multi-Agent OS (ROSTER, WORKFLOW, 4 templates, 8 role prompts)
 ├── scripts/
 │   ├── validate_skills.py          # Python 3 stdlib validator (frontmatter, manifest, marketplace, hygiene)
 │   └── test_validate_skills.py     # 15/15 stdlib unit tests covering validator & marketplace rules
 ├── .github/workflows/
 │   └── validate-skills.yml         # GitHub Actions CI running validator + unit tests on push/PR
-├── CHANGELOG.md                    # Release history (v2.0.0)
-├── multi-agent-ops/                # Companion: Multi-Agent Ops Starter Kit (v2)
-├── notion-template/                # Companion: PM + QA Notion workspace schema & setup
-├── robot-playwright/               # Companion: Robot Framework + Playwright automation starter
-└── acceptance-prompts/             # Companion: LLM prompts for acceptance criteria
+├── CHANGELOG.md                    # Release history
+├── robot-playwright/               # Extra: Robot Framework + Playwright automation starter
+└── acceptance-prompts/             # Extra: LLM prompts for acceptance criteria
 ```
 
 Run the zero-dependency Python 3 validator and unit test suite locally (also enforced in GitHub Actions via [.github/workflows/validate-skills.yml](./.github/workflows/validate-skills.yml)):
@@ -102,14 +127,12 @@ python -m unittest discover -s scripts -p "test_*.py"
 
 ---
 
-## Companion Modules
+## QA & Prompt Extras
 
-Alongside the v2.0.0 AI Agent Skills Kit, this repository retains four standalone companion modules:
+This repository also includes two lightweight standalone extras:
 
 | Module | Purpose | Entry Point |
 |---|---|---|
-| `multi-agent-ops/` | Modular Multi-Agent Operating System Starter Setup Kit (v2): roster, workflow, 4 templates, and 8 role prompts | [multi-agent-ops/README.md](./multi-agent-ops/README.md) |
-| `notion-template/` | Schema and setup guide for a PM + QA Notion workspace (Sprint Stories, Test Cases, Bugs) | [notion-template/SETUP.md](./notion-template/SETUP.md) |
 | `robot-playwright/` | Hybrid browser automation starter using Robot Framework + Playwright | [robot-playwright/README.md](./robot-playwright/README.md) |
 | `acceptance-prompts/` | Copy-paste LLM prompts for generating structured acceptance criteria | [acceptance-prompts/README.md](./acceptance-prompts/README.md) |
 

@@ -2,6 +2,14 @@
 
 All notable changes to `dungnv05/pm-toolkit` are documented in this file.
 
+## [Unreleased]
+
+### Removed
+- Removed the legacy `notion-template/` module (`SETUP.md`, `schema.md`, `template-link.md`) and all Notion workspace references from `README.md`.
+
+### Changed
+- Refocused `README.md` around two core pillars: **Role-Based AI Agent Skills** (29 MIT `agentskills.io` workflows across Core, PM, BrSE, PjM, and TPM) and the **Multi-Agent Operating System** (`multi-agent-ops/`), with `robot-playwright/` and `acceptance-prompts/` grouped under **QA & Prompt Extras**.
+
 ## [2.0.0] - 2026-12-14
 
 ### Added
