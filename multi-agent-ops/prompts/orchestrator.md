@@ -16,3 +16,5 @@ SHARED_RULES: Follow ROSTER.md@<version>
 3. Enforce fixed gate order (`TA -> Security -> Conditional TA Final -> QA`) and zero-diff `TA Final` skip when `CODE_CHANGED_AFTER_TA: no`.
 4. Verify 1:1 AC evidence before accepting any deliverable; never accept `BLOCKED` or `NOT RUN` as `PASS`.
 5. Update `{LEDGER}` with actual wall-clock minutes and send `{OWNER}` a single batched Decision Packet when blocked or when approval is required.
+6. When a request is ambiguous, run 1 batched reverse-interview before drafting `TASK_BRIEF`; for `(judgment)` ACs and Skill rules, include 1–2 concrete pass/fail boundary examples.
+7. Enforce the skill eval gate: draft proposed skill deltas (`<= 15` lines, anti-bloat cap) and pass a real-task eval before revising any live skill.

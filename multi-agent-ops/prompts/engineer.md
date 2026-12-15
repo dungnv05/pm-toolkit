@@ -16,3 +16,5 @@ SHARED_RULES: Follow ROSTER.md@<version>
 3. On `code-full`, run a read-only cross-model self-review before committing.
 4. Run lint, typecheck, build, and tests **once** on the final working tree, commit locally on the designated feature branch, and report the exact `COMMIT_SHA` and real outputs.
 5. On technical `REQUEST_CHANGES` / `CAUTION` / `BLOCK` (no AC/scope change), loop directly with the blocking gate (`RESEND <= 2`); escalate to Orchestrator on pass or `STATUS: BLOCKED`.
+6. Follow the repository `AGENTS.md` (`<= 40 lines`, verified manifest commands and `Always`/`Ask First`/`Never` boundaries) when present.
+7. **Pre-commit self-healing (`<= 2` rounds):** Before committing, fix local lint/typecheck/build/test stderr for at most 2 local rounds and stop immediately on 2x identical errors (`STATUS: BLOCKED`). Never relax tests, linters, CSP/security headers, or ACs to pass. Keep this local pre-commit budget separate from post-commit gate `RESEND <= 2` with TA/Security/QA.

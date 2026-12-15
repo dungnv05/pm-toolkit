@@ -9,11 +9,13 @@ A modular, tool-agnostic operating system for running a multi-agent engineering 
 1. **Configure placeholders** in [ROSTER.md](./ROSTER.md) and [WORKFLOW.md](./WORKFLOW.md) using the 10 placeholders below.
 2. **Copy and customize model tiers**: copy [model-tiers.example.md](./model-tiers.example.md) to `model-tiers.md` in your workspace and fill in your runtime model IDs.
 3. **Create your agents** using the 8 copy-paste starter prompts in [prompts/](./prompts/orchestrator.md) (`orchestrator`, `engineer`, `technical-architect`, `security`, `qa`, `ba`, `product-designer`, `pm-tracker`).
-4. **Use the 4 standard templates** in `templates/`:
+4. **Use the 6 standard templates** in `templates/`:
    - [task-brief.md](./templates/task-brief.md) — 16-field `TASK_BRIEF` (`<= 50 lines`)
    - [report.md](./templates/report.md) — Agent Output Contract (`REPORT`)
    - [compact-verdict.md](./templates/compact-verdict.md) — Compact Gate Verdict (`<= 15 lines` when `MUST_FIX: 0`)
    - [decision-packet.md](./templates/decision-packet.md) — Escalation Decision Packet
+   - [skills-index.md](./templates/skills-index.md) — On-demand skill loading index
+   - [repo-agents.md](./templates/repo-agents.md) — Generic repo `AGENTS.md` starter (`<= 40 lines`)
 5. **Run Pilot 1 and Pilot 2** from the [Rollout & Pilot Checklist](#rollout--pilot-checklist) before enabling Fast Lane or automated routines.
 
 ---
@@ -59,6 +61,8 @@ Replace these placeholders when adapting the kit to your environment:
 | [templates/report.md](./templates/report.md) | Agent Output Contract (`REPORT`) template |
 | [templates/compact-verdict.md](./templates/compact-verdict.md) | Compact Gate Verdict template (`<= 15 lines`) |
 | [templates/decision-packet.md](./templates/decision-packet.md) | Escalation Decision Packet template |
+| [templates/skills-index.md](./templates/skills-index.md) | On-demand skill loading index template |
+| [templates/repo-agents.md](./templates/repo-agents.md) | Generic repo `AGENTS.md` starter template (`<= 40 lines`) |
 
 ---
 
@@ -136,7 +140,9 @@ For every active coordination channel in `{CHANNELS}`, maintain a lightweight `d
     │   ├── task-brief.md
     │   ├── report.md
     │   ├── compact-verdict.md
-    │   └── decision-packet.md
+    │   ├── decision-packet.md
+    │   ├── skills-index.md
+    │   └── repo-agents.md
     ├── prompts/
     │   ├── orchestrator.md
     │   ├── engineer.md
@@ -157,7 +163,7 @@ For every active coordination channel in `{CHANNELS}`, maintain a lightweight `d
 - [ ] Replace all 10 placeholders and create `model-tiers.md` from [model-tiers.example.md](./model-tiers.example.md).
 - [ ] Create the Orchestrator and specialist agents in `{ORCHESTRATOR_TOOL}` using the 8 files in `prompts/`.
 - [ ] Load Global Instructions from [ROSTER.md](./ROSTER.md) into every agent.
-- [ ] Initialize `{LEDGER}`, copy the 4 templates, and install `scripts/run_task.sh`.
+- [ ] Initialize `{LEDGER}`, copy the 6 templates, and install `scripts/run_task.sh`.
 - [ ] Configure runtime isolation (`{RUNTIME_MAP}`), pin versions/hashes, and obtain a `Security SAFE` sign-off.
 - [ ] Run **Pilot 1**: a read-only research or audit task at `TIER: low` and verify end-to-end brief, report, and ledger logging.
 - [ ] Run **Pilot 2**: a small code task through the full review gate sequence (`TA -> Security -> QA`) and verify commit-SHA evidence.

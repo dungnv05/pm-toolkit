@@ -108,3 +108,24 @@ Before issuing a `PASS` verdict on `code-lite`, `code-full`, or `qa` tasks, QA v
 - [ ] Negative/edge cases and regression blast radius are checked.
 - [ ] Zero `NOT RUN` or `BLOCKED` items are marked as `PASS`.
 - [ ] Working tree is clean and no untracked artifacts or secrets were left behind.
+---
+
+## 6. Operational Guardrails (Proven Upgrades)
+
+- **Validator `>= 3` broken-fixture proof:** Any validator or verification-script change must include at least 3 broken fixtures proving the validator catches real failure modes (not just happy-path passes).
+- **`5-8L` path-only handoffs & workspace-staged evidence:** Keep cross-agent handoffs to 5–8 lines (`brief_path`, `commit_sha`, forbidden scope, expected contract). Pass paths only—never attach `.md` files already in the shared workspace; stage logs, reports, and screenshots in the workspace.
+- **Two-mode quiet progress:**
+  - *Teammate-delegated turns:* Emit zero user-facing preamble or progress chatter; send only the required structured handoff/contract reply to the requesting agent.
+  - *Automated workflow steps:* Return only the required structured answer fields concisely with zero conversational filler.
+- **Optional parallel visual asset benchmark at QA:** For UI or visual-asset deliverables, QA may run a parallel visual benchmark (comparing rendered screenshots against approved references/specs) alongside functional checks.
+- **Pre-exec Security `SAFE` on permission, script, or skill changes:** Require a `Security SAFE` verdict *before* executing any task that modifies permissions, executable scripts, or live agent skills.
+
+---
+
+## 7. Authoring & Execution Guardrails
+
+- **Repo `AGENTS.md` (`<= 40 lines`):** Keep per-repository agent guides at or under 40 lines using [templates/repo-agents.md](./templates/repo-agents.md). Include only verified manifest commands, a compact repo map, and `Always` / `Ask First` / `Never` boundaries—zero local paths, secrets, or personal identifiers.
+- **Pre-commit self-healing (`<= 2` rounds):** Before committing, Engineer may fix local lint, typecheck, build, or test stderr for at most **2 local rounds** and must stop immediately on **2x identical errors** (`STATUS: BLOCKED`). **Never** relax tests, linters, CSP/security headers, or acceptance criteria to make checks pass.
+  - *Boundary example (Pass vs. Fail):* **Pre-commit self-healing** is Engineer fixing a genuine syntax or unit-test error locally *before* `git commit` (`<= 2` rounds, without weakening assertions/CSP/ACs). **Post-commit gate `RESEND`** is Engineer fixing a `REQUEST_CHANGES`, `CAUTION`, or `BLOCK` finding from independent TA/Security/QA *after* commit (`<= 2` rounds). Keep these two budgets separate and never conflate them.
+- **Reverse-interview + `1-2` boundary examples:** When a request is ambiguous, Orchestrator asks 1 batched reverse-interview before drafting `TASK_BRIEF`. For `(judgment)` ACs or Skill rules, include 1–2 concrete pass/fail boundary examples.
+- **Skill real-task eval + anti-bloat gate:** Never promote untested edits directly to live skills. Draft proposed skill deltas (`<= 15` lines, anti-bloat cap) and pass a real-task eval checklist before revising any live skill.
