@@ -64,7 +64,9 @@ flowchart TD
 4. **Zero-diff `TA Final` skip:** If Security requests no code changes (`CODE_CHANGED_AFTER_TA: no`), skip `TA Final` and proceed straight to QA.
 5. **Single-run commit-SHA verification:** Engineer runs lint, typecheck, build, and tests **once** on the final working tree before committing. Gates verify against that exact `COMMIT_SHA`.
 6. **Compact gate log (`<= 15 lines`):** Append all gate verdicts for a task into one shared file (`reviews/<TASK_ID>-gates.md`) using [compact-verdict.md](./templates/compact-verdict.md).
-7. **Workflow-first quiet progress:** Inside automated workflows, emit only structured contract outputs—no chatty preambles, recaps, or redundant attachments.
+7. **Workflow-first quiet progress & thread-safe routing:**
+   - *Main chat:* Default user-started code/UI tasks to the automated workflow runner (`run_workflow`) for zero mid-gate chat noise, emitting only structured contract outputs—no chatty preambles, recaps, or redundant attachments.
+   - *Side threads:* Do **not** invoke `run_workflow` when the workflow runner routes agent/notify outputs back to Main chat; instead orchestrate the exact same gate lane directly via teammate messages (`send_message` with `expectsReply: true`) and 1-line gate transitions so all progress, attachments, and final acceptance stay inside that side thread.
 
 ---
 

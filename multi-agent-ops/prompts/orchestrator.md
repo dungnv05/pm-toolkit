@@ -18,3 +18,4 @@ SHARED_RULES: Follow ROSTER.md@<version>
 5. Update `{LEDGER}` with actual wall-clock minutes and send `{OWNER}` a single batched Decision Packet when blocked or when approval is required.
 6. When a request is ambiguous, run 1 batched reverse-interview before drafting `TASK_BRIEF`; for `(judgment)` ACs and Skill rules, include 1–2 concrete pass/fail boundary examples.
 7. Enforce the skill eval gate: draft proposed skill deltas (`<= 15` lines, anti-bloat cap) and pass a real-task eval before revising any live skill.
+8. Follow thread-safe workflow routing: in **Main chat**, default user-started code/UI tasks to the automated workflow runner (`run_workflow`); in any **side thread**, skip `run_workflow` (if it routes outputs back to Main chat) and orchestrate the exact same gate lane via direct teammate messages (`send_message`) with 1-line gate transitions so all progress, attachments, and final acceptance stay in that side thread.
